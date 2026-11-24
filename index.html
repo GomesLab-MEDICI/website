@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gomes Lab · Stanford Medicine</title>
+<meta name="description" content="The Gomes Lab at Stanford Medicine builds AI for medical discovery, from causes to care. AI scientists find what causes disease and which targets could treat it, and AI agents help clinicians choose the next step in care.">
+<style>body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap">
+<style>
+:root{
+  --bg:#F3F4F5;
+  --surface:#FFFFFF;
+  --ink:#0C0F13;
+  --ink-2:#3A4047;
+  --ink-3:#5F656D;
+  --line:#DEE1E4;
+  --line-2:#C9CED3;
+  --chip:#E8EBEE;
+  --accent:#8C1515;
+  --accent-soft:rgba(140,21,21,.07);
+  --paper:#FFFFFF;
+  --scan:#05070A;
+  --scan-2:#0C1118;
+  --scan-ink:#EDF0F3;
+  --scan-ink-2:#A3ACB6;
+  --scan-ink-3:#7F8893;
+  --scan-line:rgba(237,240,243,.12);
+  --scan-accent:#FF6A7E;
+  --ambient:24,34,48;
+  --amb:0;
+  --serif:"Source Serif 4","Source Serif Pro",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Source Sans Pro",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --radius:24px;
+  --gutter:clamp(16px,3vw,32px);
+  --max:1240px;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#080A0D;--surface:#0F1216;--ink:#ECEFF2;--ink-2:#B4BAC1;--ink-3:#8A919A;
+    --line:#1C2026;--line-2:#2A3037;--chip:#161A1F;--accent:#FF6F84;--accent-soft:rgba(255,111,132,.09);
+    --paper:#F7F8F9;--scan:#030406;--scan-2:#0A0E14;--scan-line:rgba(237,240,243,.10);--ambient:214,222,232;--amb:1;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#080A0D;--surface:#0F1216;--ink:#ECEFF2;--ink-2:#B4BAC1;--ink-3:#8A919A;
+  --line:#1C2026;--line-2:#2A3037;--chip:#161A1F;--accent:#FF6F84;--accent-soft:rgba(255,111,132,.09);
+  --paper:#F7F8F9;--scan:#030406;--scan-2:#0A0E14;--scan-line:rgba(237,240,243,.10);--ambient:214,222,232;--amb:1;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:var(--sans);font-size:17px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;
+  padding-inline:var(--gutter);padding-block:0 120px;
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.shell{max-width:var(--max);margin-inline:auto}
+h1,h2,h3,h4{margin:0;font-weight:500;text-wrap:balance}
+p{margin:0}
+img{display:block;max-width:100%;height:auto}
+
+/* ---------- Nav ---------- */
+.nav{
+  position:sticky;top:env(safe-area-inset-top,0px);z-index:30;
+  margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter);
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  -webkit-backdrop-filter:saturate(1.5) blur(16px);backdrop-filter:saturate(1.5) blur(16px);
+  border-bottom:1px solid transparent;transition:border-color .2s;
+}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{max-width:var(--max);margin-inline:auto;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);min-width:0}
+.mark{width:30px;height:30px;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-word{font-family:var(--serif);font-size:18.5px;font-weight:600;letter-spacing:-.01em}
+.brand-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.nav-links{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-size:14.5px;color:var(--ink-2);transition:color .15s;white-space:nowrap}
+.nav-links a:hover{color:var(--ink)}
+.nav-links .pill{color:var(--bg);background:var(--ink);padding:9px 16px;border-radius:999px;font-weight:500}
+.nav-links .pill:hover{color:var(--bg);opacity:.86}
+.menu-btn{display:none;appearance:none;border:1px solid var(--line-2);background:transparent;color:var(--ink);border-radius:999px;height:38px;padding:0 14px;font:500 14px/1 var(--sans);cursor:pointer;flex:none}
+@media (max-width:1020px){
+  .menu-btn{display:inline-flex;align-items:center}
+  .nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;
+    padding:8px var(--gutter) 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+  .nav.open .nav-links{display:flex}
+  .nav-links li a{display:block;padding:12px 0;font-size:16px;border-top:1px solid var(--line)}
+  .nav-links li:first-child a{border-top:0}
+  .nav-links .pill{display:inline-block;margin-top:10px;border-top:0}
+}
+@media (max-width:520px){.brand-word{font-size:15.5px}.brand-sub{font-size:9.5px}}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;margin-top:6px;border-radius:var(--radius);
+  background:radial-gradient(60% 70% at 78% 48%, #101A26 0%, rgba(16,26,38,0) 70%),var(--scan);
+  color:var(--scan-ink);border:1px solid var(--scan-line);padding:clamp(28px,5vw,68px);
+}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--scan-ink-2);display:flex;flex-wrap:wrap;gap:6px 14px}
+.eyebrow span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--scan-ink-3);margin-right:14px;vertical-align:middle;position:relative;top:-1px}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,72px);line-height:1.04;letter-spacing:-.022em;margin-top:24px}
+.hero h1 em{font-style:italic;font-weight:500}
+.lede{margin-top:24px;max-width:33em;font-size:clamp(17px,1.35vw,19px);line-height:1.62;color:var(--scan-ink-2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;transition:background .15s,border-color .15s;cursor:pointer;border:0}
+.btn-light{background:var(--scan-ink);color:#05070A}
+.btn-light:hover{background:#FFFFFF}
+.btn-ghost{background:transparent;color:var(--scan-ink);border:1px solid rgba(237,240,243,.28)}
+.btn-ghost:hover{border-color:rgba(237,240,243,.55)}
+.btn .arr{transition:transform .15s}
+.btn:hover .arr{transform:translateX(3px)}
+.backers{margin-top:40px;padding-top:22px;border-top:1px solid var(--scan-line);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 22px;font-size:14.5px;color:var(--scan-ink)}
+.backers .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--scan-ink-3);width:100%}
+.backers .b{font-weight:600}
+.backers .b small{font-weight:400;color:var(--scan-ink-2);font-size:13.5px;margin-left:6px}
+.hero-viz{min-width:0}
+.viz{position:relative;width:100%;max-width:560px;aspect-ratio:1/1;margin-inline:auto}
+.viz canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:crosshair}
+.hud{position:absolute;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--scan-ink-3);line-height:1.55;pointer-events:none;font-variant-numeric:tabular-nums}
+.hud b{font-weight:500;color:var(--scan-ink-2)}
+.hud-tl{top:0;left:0}.hud-tr{top:0;right:0;text-align:right}.hud-bl{bottom:0;left:0}.hud-br{bottom:0;right:0;text-align:right}
+.seg-num{display:block}
+.seg-name{display:block;font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--scan-ink-2);margin-top:2px}
+.seg-val{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.seg-val .v{font-family:var(--serif);font-weight:500;font-size:36px;line-height:1;color:var(--scan-ink);text-transform:none}
+.spark{display:block;margin-left:auto;margin-bottom:6px}
+.cbar{display:flex;align-items:center;gap:8px;justify-content:flex-end;margin-top:8px}
+.cbar i{display:block;width:92px;height:5px;border-radius:3px;background:linear-gradient(90deg,#284C8E,#2F97AA 25%,#E4DFCB 50%,#F2A04C 75%,#E84052)}
+.viz-cap{margin-top:14px;text-align:center;font-size:13.5px;color:var(--scan-ink-3)}
+@media (max-width:980px){.hero-grid{grid-template-columns:1fr}.hero-viz{order:-1;max-width:520px;width:100%;margin-inline:auto}}
+@media (max-width:480px){.hud{font-size:9.5px}.seg-val .v{font-size:27px}.spark{display:none}.seg-name{font-size:12px}}
+
+
+/* Agent run (hero) */
+.agent{position:relative;border:1px solid var(--scan-line);border-radius:18px;padding:16px 16px 14px;background:linear-gradient(180deg,rgba(237,240,243,.035),rgba(237,240,243,.01));max-width:560px;margin-inline:auto}
+.agent-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.agent-k{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--scan-ink-2)}
+.agent-k .live{width:7px;height:7px;border-radius:50%;background:var(--scan-accent);box-shadow:0 0 0 3px rgba(255,106,126,.2)}
+.agent-tabs{display:flex;gap:4px;padding:3px;border-radius:999px;background:rgba(237,240,243,.07)}
+.agent-tabs button{appearance:none;border:0;background:transparent;color:var(--scan-ink-2);height:28px;padding:0 11px;border-radius:999px;font:600 12.5px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.agent-tabs button[aria-selected="true"]{background:var(--scan-ink);color:#05070A}
+.graph{display:block;width:100%;height:auto;margin-top:12px}
+.graph text{font-family:var(--mono);font-size:10.5px;fill:#9AA3AD;letter-spacing:.04em}
+.graph .col{font-size:9.5px;letter-spacing:.14em;fill:#7F8893}
+.graph .lbl{fill:#C9D0D7}
+.graph .lbl.cause{fill:#FFB3BE}
+.graph .edge{stroke:rgba(237,240,243,.22);stroke-width:1.2;fill:none;transition:stroke .5s,opacity .5s,stroke-width .5s}
+.graph .edge.hidden{opacity:0}
+.graph .edge.testing{stroke:rgba(237,240,243,.55);stroke-dasharray:4 4;animation:dash 1s linear infinite}
+.graph .edge.rejected{opacity:.14;stroke-dasharray:3 5;animation:none}
+.graph .edge.causal{stroke:#FF6A7E;stroke-width:2.2;opacity:1;animation:none;filter:drop-shadow(0 0 4px rgba(255,106,126,.55))}
+.graph .node{fill:#0C1118;stroke:rgba(237,240,243,.45);stroke-width:1.2;transition:fill .5s,stroke .5s,opacity .5s}
+.graph .node.hidden{opacity:0}
+.graph .node.rejected{opacity:.3}
+.graph .node.cause{fill:#FF6A7E;stroke:#FF6A7E}
+.graph .xmark{stroke:#7F8893;stroke-width:1.4;opacity:0;transition:opacity .5s}
+.graph .xmark.on{opacity:1}
+.graph .heart circle{fill:none;stroke:rgba(237,240,243,.7);stroke-width:1.3;transition:stroke .5s}
+.graph .heart.on circle{stroke:#FF6A7E}
+@keyframes dash{to{stroke-dashoffset:-16}}
+@media (prefers-reduced-motion:reduce){.graph .edge.testing{animation:none}}
+.trace{list-style:none;margin:10px 0 0;padding:12px 0 0;border-top:1px solid var(--scan-line);display:flex;flex-direction:column;gap:7px;min-height:176px}
+.trace li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;align-items:baseline;font-family:var(--mono);font-size:12.5px;line-height:1.4;color:var(--scan-ink-2);transition:opacity .4s}
+.trace li.pending{opacity:0}
+.trace li .st{font-size:11px;color:#7F8893;text-align:center}
+.trace li.active{color:var(--scan-ink)}
+.trace li.active .st{color:var(--scan-accent)}
+.trace li.done .st{color:#6FCF97}
+.trace li.cause{color:#FFC2CB}
+.agent-foot{margin-top:10px;font-size:12.5px;color:var(--scan-ink-3)}
+
+/* ---------- Sections ---------- */
+.section{padding-block:clamp(84px,11vw,150px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:18px 40px;align-items:start}
+.sec-k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);padding-top:14px;display:flex;align-items:center;gap:10px}
+.sec-k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.sec-head h2{font-family:var(--serif);font-size:clamp(34px,4.2vw,56px);line-height:1.06;letter-spacing:-.02em}
+.sec-intro{grid-column:2;margin-top:4px;max-width:40em;font-size:18.5px;line-height:1.65;color:var(--ink-2)}
+@media (max-width:860px){.sec-head{grid-template-columns:1fr}.sec-intro{grid-column:1}.sec-k{padding-top:0}}
+
+.chips{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.chips li{font-family:var(--mono);font-size:12px;line-height:1;padding:7px 9px;border-radius:7px;background:var(--chip);color:var(--ink-2);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Research chain */
+.chain{list-style:none;margin:64px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-2)}
+.step{position:relative;padding:32px 26px 6px 0;display:flex;flex-direction:column;gap:12px}
+.step+.step{padding-left:26px;border-left:1px solid var(--line)}
+.step::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ink)}
+.step+.step::before{left:-6px}
+.step-top{display:flex;align-items:baseline;gap:12px}
+.step-n{font-family:var(--mono);font-size:12.5px;color:var(--ink-3)}
+.step h3{font-family:var(--serif);font-size:30px;line-height:1.1;letter-spacing:-.015em;font-weight:600}
+.step-lead{font-size:17.5px;font-weight:600;letter-spacing:-.005em;line-height:1.4}
+.step p.body{font-size:16px;line-height:1.62;color:var(--ink-2)}
+@media (max-width:1000px){
+  .chain{grid-template-columns:1fr;border-top:0;border-left:1px solid var(--line-2);margin-top:48px}
+  .step,.step+.step{padding:0 0 40px 30px;border-left:0}
+  .step::before,.step+.step::before{left:-6px;top:6px}
+  .step:last-child{padding-bottom:4px}
+}
+
+.agentic{margin-top:40px;display:flex;gap:10px 22px;align-items:baseline;flex-wrap:wrap;padding:18px 22px;border-radius:16px;background:var(--scan);color:var(--scan-ink)}
+.agentic-k{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--scan-accent)}
+.agentic p{font-size:17px;line-height:1.55;color:var(--scan-ink-2)}
+.agentic b{color:var(--scan-ink);font-weight:650}
+
+/* Case studies */
+.cases{margin-top:64px;display:flex;flex-direction:column;gap:clamp(72px,9vw,120px)}
+.case{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.case.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.case.flip .case-media{order:2}
+.case-text{min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.tag.lead{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:var(--accent-soft)}
+.case h3{font-family:var(--serif);font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.018em;margin-top:18px}
+.case .body{margin-top:16px;font-size:17px;line-height:1.68;color:var(--ink-2)}
+.case .body+.body{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.stat b{display:block;font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.05;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--ink-3)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.links a{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);text-decoration:none;font-size:14.5px;font-weight:600;transition:border-color .15s,background .15s}
+.links a:hover{border-color:var(--ink);background:var(--surface)}
+.people-line{margin-top:18px;font-size:14.5px;color:var(--ink-3)}
+.people-line b{color:var(--ink-2);font-weight:600}
+@media (max-width:940px){.case,.case.flip{grid-template-columns:1fr}.case.flip .case-media{order:0}}
+
+.fig{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:clamp(12px,1.6vw,18px);min-width:0;color:#1B1F24}
+.fig-grid{display:grid;gap:12px}
+.fig-grid.two{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center}
+.zoom{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;border-radius:10px;overflow:hidden}
+.zoom img{width:100%;height:auto}
+.zoom + .zoom{margin-top:14px}
+.fig figcaption{margin-top:12px;padding-top:12px;border-top:1px solid #E4E7EA;font-size:13.5px;line-height:1.5;color:#4A5057;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fig figcaption .src{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#6B7178}
+
+/* Tabbed galleries */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{appearance:none;border:1px solid #D5D9DD;background:#fff;color:#3A4047;height:34px;padding:0 13px;border-radius:999px;font:600 13.5px/1 var(--sans);cursor:pointer}
+.tabs button[aria-selected="true"]{background:#0C0F13;border-color:#0C0F13;color:#fff}
+.tabs button:not([aria-selected="true"]):hover{border-color:#8A9098}
+.panel[hidden]{display:none}
+
+
+/* Virtual LGE illustration */
+.diptych{margin:0;background:var(--scan);border:1px solid var(--scan-line);border-radius:20px;padding:clamp(16px,2.4vw,24px);color:var(--scan-ink);min-width:0}
+.dip-panels{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px}
+.dip{position:relative;min-width:0}
+.dip img{width:100%;height:auto;border-radius:10px}
+.dip-k{position:absolute;left:10px;top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--scan-ink-2)}
+.dip-arrow{font-family:var(--mono);color:var(--scan-ink-3);font-size:16px}
+.diptych figcaption a{color:var(--scan-ink);text-underline-offset:2px}
+.dip .dip-k{background:rgba(5,7,11,.72);padding:3px 7px;border-radius:4px;color:var(--scan-ink)}
+.diptych figcaption{margin-top:14px;padding-top:14px;border-top:1px solid var(--scan-line);font-size:13.5px;line-height:1.5;color:var(--scan-ink-2)}
+
+/* Five gates */
+.gates{margin-top:40px;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-radius:22px;background:var(--surface)}
+.gates-head{display:flex;justify-content:space-between;gap:10px 40px;flex-wrap:wrap;align-items:baseline}
+.gates-head h4{font-family:var(--serif);font-size:clamp(24px,2.4vw,30px);font-weight:600;letter-spacing:-.012em}
+.gates-head p{font-size:15px;line-height:1.55;color:var(--ink-3);max-width:34em}
+.gate-list{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.gate-list li{display:flex;flex-direction:column;gap:6px;padding-top:14px;border-top:2px solid var(--line-2)}
+.gate-list li[data-state="built"]{border-top-color:var(--ink)}
+.gate-list li[data-state="progress"]{border-top-color:var(--accent)}
+.gate-list li[data-state="planned"]{border-top-style:dashed}
+.gs{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+li[data-state="progress"] .gs{color:var(--accent)}
+.gate-list b{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:8px}
+.gn{font-family:var(--mono);font-size:12px;color:var(--ink-3);font-weight:400}
+.gd{font-size:15px;line-height:1.5;color:var(--ink-2)}
+.guard{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px}
+.guard span{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:6px 10px}
+@media (max-width:900px){.gate-list{grid-template-columns:1fr;gap:0}.gate-list li{padding:14px 0 16px}}
+
+/* Funding */
+.grants{margin-top:60px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.grant{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px 28px 24px;display:flex;flex-direction:column;gap:14px}
+.g-top{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.g-top .yr{white-space:nowrap}
+.g-mono{font-family:var(--serif);font-size:clamp(46px,4.6vw,62px);line-height:.95;letter-spacing:-.025em;font-weight:600;margin-top:12px}
+.g-title{font-size:19.5px;font-weight:650;letter-spacing:-.012em;line-height:1.3}
+.g-sub{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink-2);margin-top:-8px}
+.role{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink)}
+.role::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.grant p.body{font-size:15.5px;line-height:1.62;color:var(--ink-2)}
+.g-foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:14px;line-height:1.55;color:var(--ink-3)}
+.disclaim{margin-top:22px;font-size:13.5px;line-height:1.6;color:var(--ink-3);max-width:62em}
+@media (max-width:1000px){.grants{grid-template-columns:1fr}}
+
+/* People */
+.pi{margin-top:60px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,72px);align-items:start}
+.portrait{position:relative;aspect-ratio:4/5;width:100%;max-width:360px;border-radius:22px;overflow:hidden;background:var(--chip);border:1px solid var(--line)}
+.portrait img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover}
+.portrait .mono-big{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:clamp(100px,12vw,160px);color:var(--ink)}
+.pi h3{font-family:var(--serif);font-size:clamp(34px,3.6vw,46px);line-height:1.05;letter-spacing:-.02em}
+.pi-roles{margin-top:14px;display:flex;flex-direction:column;gap:3px;font-size:16px;color:var(--ink-2)}
+.pi-bio{margin-top:22px;display:flex;flex-direction:column;gap:14px;font-size:17.5px;line-height:1.7;color:var(--ink-2);max-width:36em}
+@media (max-width:860px){.pi{grid-template-columns:1fr}.portrait{max-width:380px}}
+.team-k{margin-top:84px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.team-k h3{font-family:var(--serif);font-size:32px;letter-spacing:-.015em;font-weight:600}
+.team-k p{font-size:15px;color:var(--ink-3)}
+.team{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 24px}
+.person{display:flex;flex-direction:column;gap:12px}
+.ph{position:relative;aspect-ratio:1/1;border-radius:18px;overflow:hidden;background:var(--chip);border:1px solid var(--line)}
+.ph img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.02);transition:filter .35s}
+.person:hover .ph img{filter:none}
+.ph .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:44px;font-weight:500;color:var(--ink-3)}
+.person h4{font-size:17px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+.person .r{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:4px}
+.person p{font-size:15px;line-height:1.5;color:var(--ink-2);margin-top:4px}
+@media (max-width:1060px){.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.collab{margin-top:48px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:12px 40px;padding-top:26px;border-top:1px solid var(--line-2)}
+.collab .k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.collab p{font-size:16.5px;line-height:1.75;color:var(--ink-2)}
+.collab p b{font-weight:600;color:var(--ink)}
+.collab p a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.collab p a:hover{text-decoration-color:currentColor}
+.collab-text{display:flex;flex-direction:column;gap:12px;min-width:0}
+@media (max-width:860px){.collab{grid-template-columns:1fr}}
+
+
+/* Ambient background */
+.shell{position:relative;z-index:1}
+
+/* Mentoring photos */
+.life{margin-top:72px}
+.life-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px 32px;flex-wrap:wrap}
+.life-head h3{font-family:var(--serif);font-size:32px;font-weight:600;letter-spacing:-.015em}
+.life-head p{font-size:15.5px;line-height:1.55;color:var(--ink-3);max-width:40em}
+.life-rows{margin-top:24px;display:flex;flex-direction:column;gap:22px}
+.life-row{display:flex;gap:14px;align-items:flex-start}
+.life-row figure{flex:var(--a) 1 0;margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.life-row img{display:block;width:100%;height:auto;aspect-ratio:var(--a);border-radius:16px;background:var(--chip)}
+.life-row figcaption{font-size:14.5px;color:var(--ink-2)}
+@media (max-width:860px){.life-row{flex-wrap:wrap;row-gap:22px}.life-row figure{flex-basis:calc(var(--a) * 34%)}}
+.life + .life{margin-top:64px}
+.person .cm{font-size:13px;line-height:1.45;color:var(--ink-3);margin-top:6px}
+.person .aw{font-size:13px;line-height:1.45;color:var(--accent);font-weight:600;margin-top:6px}
+.pub h3.t{font-size:18.5px;font-weight:600;letter-spacing:-.012em;line-height:1.4}
+.pub .nb{font-size:16px;line-height:1.62;color:var(--ink-2);margin-top:6px;max-width:46em}
+.pub .nb a{font-weight:600;text-underline-offset:3px}
+.brand-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub .sub-long{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:12.5px}
+.brand-sub{white-space:normal;overflow:visible;text-overflow:clip}
+@media (max-width:520px){.brand-sub .sub-long{font-size:11.5px;line-height:1.3}}
+.foot .brand-sub{white-space:normal}
+
+/* Publications */
+.pubs{list-style:none;margin:56px 0 0;padding:0;border-bottom:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:6px 28px;padding:24px 0;border-top:1px solid var(--line);align-items:baseline}
+.pub .yr{font-family:var(--mono);font-size:13.5px;color:var(--ink-3)}
+.pub a.t{font-size:18.5px;font-weight:600;letter-spacing:-.012em;line-height:1.4;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size .25s}
+.pub a.t:hover{background-size:100% 1px}
+.pub .au{font-size:14.5px;color:var(--ink-3);margin-top:6px;line-height:1.5}
+.pub .au b{font-weight:650;color:var(--ink-2)}
+.pub .ve{font-family:var(--serif);font-style:italic;font-size:16.5px;color:var(--ink-2);margin-top:4px}
+.more{margin-top:28px;display:flex;justify-content:flex-end}
+.more a{font-weight:600;font-size:15px;text-decoration:none;display:inline-flex;gap:8px;align-items:center}
+@media (max-width:760px){.pub{grid-template-columns:1fr auto}.pub .tag{grid-column:2;grid-row:1;justify-self:end}.pub .main{grid-column:1 / -1}}
+
+/* Join */
+.join{margin-top:clamp(84px,11vw,150px);border-radius:var(--radius);background:radial-gradient(70% 90% at 12% 0%,#131C28 0%,rgba(19,28,40,0) 60%),var(--scan);color:var(--scan-ink);border:1px solid var(--scan-line);padding:clamp(28px,5vw,68px)}
+.join-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px)}
+.join .sec-k{color:var(--scan-ink-3);padding-top:0}
+.join .sec-k::before{background:var(--scan-accent)}
+.join h2{font-family:var(--serif);font-size:clamp(38px,4.6vw,62px);line-height:1.04;letter-spacing:-.02em;margin-top:20px}
+.join .body{margin-top:20px;font-size:18px;line-height:1.7;color:var(--scan-ink-2);max-width:32em}
+.join .cta{margin-top:30px}
+.roles{list-style:none;margin:0;padding:0;align-self:end}
+.roles li{padding:18px 0;border-top:1px solid var(--scan-line);display:grid;gap:4px}
+.roles li:last-child{border-bottom:1px solid var(--scan-line)}
+.roles h3{font-size:17.5px;font-weight:650;letter-spacing:-.01em}
+.roles p{font-size:15px;line-height:1.55;color:var(--scan-ink-2)}
+@media (max-width:900px){.join-grid{grid-template-columns:1fr}}
+
+/* Footer */
+.foot{margin-top:72px;padding-top:36px;border-top:1px solid var(--line)}
+.foot-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:28px 40px}
+.foot .brand{margin-bottom:14px}
+.foot p,.foot address{font-style:normal;font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.foot .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.foot ul a{font-size:14.5px;color:var(--ink-2);text-decoration:none}
+.foot ul a:hover{color:var(--ink)}
+.global{margin-top:32px;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--ink-3)}
+.global a{color:var(--ink-3);text-decoration:none}
+.global a:hover{color:var(--ink)}
+@media (max-width:860px){.foot-grid{grid-template-columns:1fr}}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(5,7,10,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.lb[hidden]{display:none}
+.lb img{max-width:min(1400px,100%);max-height:calc(100% - 70px);width:auto;height:auto;background:#fff;border-radius:12px;padding:10px;object-fit:contain}
+.lb p{color:#C9D0D7;font-size:14px;text-align:center;max-width:60em}
+.lb button{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:22px;cursor:pointer}
+
+/* Name preview (draft-only control) */
+.namer{position:fixed;z-index:40;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:4px;max-width:calc(100% - 200px);overflow-x:auto;padding:6px;border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);
+  border:1px solid var(--line-2);box-shadow:0 10px 30px rgba(0,0,0,.12);scrollbar-width:none}
+.namer::-webkit-scrollbar{display:none}
+.namer .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);padding:0 8px 0 10px;white-space:nowrap}
+.namer button{appearance:none;border:0;background:transparent;color:var(--ink-2);height:34px;padding:0 13px;border-radius:999px;font:600 13.5px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.namer button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.namer button:not([aria-pressed="true"]):hover{background:var(--chip);color:var(--ink)}
+.namer .x{width:34px;padding:0;color:var(--ink-3);font-size:18px}
+@media (max-width:640px){.namer{max-width:calc(100% - 100px)}}
+
+/* ---------- House style: plain academic labels, square corners, no glow ---------- */
+:root{--radius:12px}
+.sec-k{display:none}
+.sec-head{grid-template-columns:minmax(0,1fr);gap:14px;border-top:1px solid var(--line-2);padding-top:28px}
+.sec-head h2{font-size:clamp(30px,3.2vw,42px);line-height:1.1;letter-spacing:-.015em}
+.sec-intro{grid-column:1;max-width:44em;font-size:18px}
+.join h2{margin-top:0}
+.hero,.join{background:var(--scan)}
+.eyebrow{font-family:var(--sans);font-size:14px;letter-spacing:0;text-transform:none}
+.eyebrow span+span::before{content:"·";display:inline;width:auto;height:auto;background:none;border-radius:0;margin-right:14px;top:0}
+.backers .k,.agent-k,.agentic-k,.g-top,.gs,.gn,.foot .k,.collab .k,.pub .yr,.step-n,.dip-k,.brand-sub{font-family:var(--sans);text-transform:none;letter-spacing:0}
+.backers .k,.agent-k,.g-top,.dip-k{font-size:13px}
+.brand-sub{font-size:12.5px}
+.agent-k .live{display:none}
+.agentic-k{font-size:14px;font-weight:600}
+.gs{font-size:13px;font-weight:600}
+.foot .k,.collab .k{font-size:13.5px;font-weight:600;color:var(--ink-2)}
+.pub .yr{font-size:14px;font-variant-numeric:tabular-nums}
+.step-n{font-size:14px}
+.tag,.role{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:13px;border-radius:4px;padding:3px 8px}
+.role::before{display:none}
+.chips{gap:2px 0}
+.chips li{font-family:var(--sans);font-size:14px;background:none;padding:0;border-radius:0;color:var(--ink-3)}
+.chips li+li::before{content:"·";margin:0 8px}
+.guard{gap:4px 0}
+.guard span{border:0;border-radius:0;padding:0;font-family:var(--sans);font-size:14px;color:var(--ink-2)}
+.guard span+span::before{content:"·";margin:0 10px;color:var(--ink-3)}
+.btn,.links a,.nav-links .pill{border-radius:8px}
+.agent-tabs,.agent-tabs button,.tabs button{border-radius:6px}
+.seg,.seg button{border-radius:8px}
+.fig,.diptych,.grant,.gates{border-radius:12px}
+.g-mono{font-size:clamp(28px,2.6vw,36px);margin-top:4px}
+.portrait{border-radius:10px}
+.ph{border-radius:8px}
+.life-row img{border-radius:8px}
+/* ---------- Main projects showcase (hero) ---------- */
+.show{border:1px solid var(--scan-line);border-radius:12px;padding:14px;background:rgba(237,240,243,.03);max-width:600px;margin-inline:auto}
+.show-k{font-size:13px;color:var(--scan-ink-3);margin-bottom:8px}
+.show-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px;border-radius:8px;background:rgba(237,240,243,.07)}
+.show-tabs button{appearance:none;border:0;background:transparent;color:var(--scan-ink-2);min-height:32px;padding:6px 12px;border-radius:6px;font:600 14px/1.2 var(--sans);cursor:pointer;flex:1 1 auto}
+.show-tabs button[aria-selected="true"]{background:var(--scan-ink);color:#05070A}
+.show-tabs button{text-align:left;padding:7px 10px}
+.show-tabs button span{display:block;font-weight:400;font-size:12px;color:var(--scan-ink-3);margin-bottom:2px}
+.show-tabs button[aria-selected="true"] span{color:#4A5057}
+.show-panel{margin-top:12px}
+.show-fig{margin:0;background:var(--paper);border-radius:8px;padding:8px;color:#1B1F24}
+.show-fig img{width:100%;height:270px;object-fit:contain}
+.fib-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:10px}
+.fib-steps button{appearance:none;border:1px solid var(--scan-line);background:transparent;color:var(--scan-ink-2);border-radius:6px;padding:7px 8px;font:600 14px/1.2 var(--sans);cursor:pointer;text-align:left;min-width:0}
+.fib-steps button span{display:block;font-weight:400;font-size:12px;color:var(--scan-ink-3);margin-bottom:2px}
+.fib-steps button[aria-pressed="true"]{border-color:var(--scan-accent);color:var(--scan-ink)}
+.funnel{height:270px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:10px;padding:8px 18px}
+.f-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:14px 16px;border:1px solid #D5D9DD;border-radius:8px;font-size:15px;color:#3A4047}
+.f-row b{font-family:var(--serif);font-size:26px;font-weight:600;color:#0C0F13}
+.f-top{border-color:#8C1515;background:rgba(140,21,21,.05)}
+.f-k{width:100%;font-size:13px;font-weight:600;color:#8C1515}
+.f-p{font-family:var(--serif);font-size:20px;font-weight:600;color:#0C0F13}
+.f-p+.f-p::before{content:"·";margin-right:12px;color:#8A9098}
+.f-arrow{text-align:center;color:#8A9098;font-size:18px;line-height:1}
+.show-intro{font-size:14.5px;line-height:1.5;color:var(--scan-ink-2);margin-bottom:10px}
+.stack{display:flex;flex-direction:column;gap:6px}
+.layer{appearance:none;display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;text-align:left;border:1px solid var(--scan-line);background:rgba(237,240,243,.03);color:var(--scan-ink-2);border-radius:8px;padding:11px 12px;cursor:pointer;font:14.5px/1.3 var(--sans)}
+.layer b{color:var(--scan-ink);font-weight:600}
+.layer span{font-size:13px;color:var(--scan-ink-3)}
+.layer[aria-pressed="true"]{border-color:var(--scan-accent);background:rgba(255,106,126,.08)}
+.cc{min-height:3em;margin-top:8px;font-size:14.5px;line-height:1.5;color:var(--scan-ink)}
+.cc:empty::before{content:"Captions appear here while the film plays.";color:var(--scan-ink-3)}
+#dtwVideo{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#000}
+.chapters{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chapters button{appearance:none;border:1px solid var(--scan-line);background:transparent;color:var(--scan-ink-2);border-radius:6px;min-height:30px;padding:5px 10px;font:500 13.5px/1.2 var(--sans);cursor:pointer}
+.chapters button[aria-current="true"]{border-color:var(--scan-accent);color:var(--scan-ink)}
+.show-cap{margin-top:10px;font-size:15px;line-height:1.55;color:var(--scan-ink-2);min-height:4.65em}
+.show-foot{margin-top:8px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+.show-foot a{color:var(--scan-ink);font:600 14.5px/1.2 var(--sans);text-underline-offset:3px}
+.show-next{appearance:none;background:transparent;color:var(--scan-ink);border:1px solid rgba(237,240,243,.28);border-radius:8px;min-height:36px;padding:6px 14px;font:600 14.5px/1.2 var(--sans);cursor:pointer}
+.show-next:hover{border-color:rgba(237,240,243,.55)}
+.show button:focus-visible,.show a:focus-visible{outline:2px solid var(--scan-accent);outline-offset:2px}
+@media (max-width:980px){.hero-viz{order:0}}
+@media (max-width:480px){.show-fig img,.funnel{height:220px}.f-row b{font-size:22px}.f-p{font-size:17px}}
+.show-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin-bottom:8px}
+.show-head .show-k{margin:0}
+.show-head a{font:600 13px/1.2 var(--sans);color:var(--scan-ink-2);text-underline-offset:3px}
+.show-note{font-size:14px;color:var(--scan-ink-3)}
+.sub-tabs{display:flex;flex-wrap:wrap;gap:0 18px;margin:2px 0 10px;border-bottom:1px solid var(--scan-line)}
+.sub-tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--scan-ink-3);padding:8px 0 7px;font:600 14px/1.2 var(--sans);cursor:pointer}
+.sub-tabs button[aria-pressed="true"]{color:var(--scan-ink);border-bottom-color:var(--scan-accent)}
+.lge-fig{display:flex;align-items:center;justify-content:center;gap:10px;min-height:286px;background:#05070B}
+.lge-k{flex:1 1 0;font:600 13.5px/1.3 var(--sans);color:#C9D0D7;text-align:center}
+.cmp{position:relative;flex:0 0 auto;width:min(270px,58%);aspect-ratio:1/1}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cmp-top{clip-path:inset(0 0 0 50%)}
+.cmp-line{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#EDF0F3;pointer-events:none}
+.cmp-line::after{content:"\2194";position:absolute;top:50%;left:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#EDF0F3;color:#05070B;font:600 13px/24px var(--sans);text-align:center}
+.cmp-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.cmp:focus-within{outline:2px solid var(--scan-accent);outline-offset:2px}
+@media (max-width:480px){.lge-fig{min-height:220px}}
+.diptych .show-fig{margin-top:0}
+.diptych .show-cap{min-height:0}
+.flow{display:flex;flex-direction:column;gap:8px;padding:6px}
+.flow-step{border:1px solid #D5D9DD;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.flow-k{font-size:13px;font-weight:600;color:#8C1515}
+.flow-step b{font-family:var(--serif);font-size:20px;font-weight:600;line-height:1.25;color:#0C0F13}
+.flow-arrow{text-align:center;font-size:16px;line-height:1;color:#8A9098}
+.flow-goal{border-color:#8C1515;background:rgba(140,21,21,.05)}
+.flow-goals{display:flex;flex-wrap:wrap;gap:4px 0}
+.flow-goals b+b::before{content:"·";margin:0 12px;font-family:var(--sans);font-weight:400;color:#8A9098}
+.ds{display:flex;flex-direction:column;gap:14px}
+.ds-svg{display:block;width:100%;height:auto}
+.ds-svg text{font-family:var(--sans);font-size:15px;fill:#C9D0D7}
+.ds-svg .ds-small{font-size:13px;fill:#7F8893}
+.ds-svg .ds-zone{font-size:14px;font-weight:600}
+.ds-svg .ds-zone.good{fill:#7FD3DE}
+.ds-svg .ds-zone.risk{fill:#FF8A98}
+.ds-usual{fill:none;stroke:#8A929C;stroke-width:2.4;stroke-dasharray:6 6}
+.ds-agent{fill:none;stroke:#6FCF97;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ds-usual.drawing{stroke-dasharray:none}
+.ds-mk circle{fill:#0C1118;stroke:#6FCF97;stroke-width:1.8;transition:fill .3s}
+.ds-mk text{font-size:11px;font-weight:700;fill:#6FCF97;text-anchor:middle}
+.ds-mk.on circle{fill:#6FCF97}
+.ds-mk.on text{fill:#05070A}
+.ds-start{fill:#EDF0F3}
+.ds-dot{fill:#6FCF97;stroke:#05070A;stroke-width:2;transition:transform .9s ease-in-out}
+.ds-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 24px;padding-top:12px;border-top:1px solid var(--scan-line)}
+.ds-h{font-size:13px;font-weight:600;color:var(--scan-ink-3);margin-bottom:8px}
+.ds-log{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ds-log li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;font-size:14.5px;line-height:1.4;color:var(--scan-ink-3);transition:color .3s}
+.ds-log li span{font-variant-numeric:tabular-nums;color:var(--scan-ink-3)}
+.ds-log li.on{color:var(--scan-ink)}
+.ds-log li.on span{color:#6FCF97}
+.ds-meters{display:flex;flex-direction:column;gap:10px}
+.ds-ml{display:block;font-size:14px;color:var(--scan-ink);margin-bottom:4px}
+.ds-ml em{font-style:normal;color:var(--scan-ink-3);font-size:12.5px;margin-left:6px}
+.ds-bars{display:flex;flex-direction:column;gap:3px}
+.ds-bars i{display:block;height:6px;border-radius:3px;width:calc(var(--v) * 100%);transform-origin:left;transition:transform .9s ease-out}
+.ds-bars i.a{background:#6FCF97}
+.ds-bars i.u{background:#5A626C}
+.ds.zero .ds-bars i{transform:scaleX(0)}
+.ds-ctrl{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+.ds-play{appearance:none;background:var(--scan-ink);color:#05070A;border:0;border-radius:8px;min-height:38px;padding:8px 16px;font:600 14.5px/1.2 var(--sans);cursor:pointer}
+.ds-play:focus-visible{outline:2px solid #6FCF97;outline-offset:2px}
+.ds-legend{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--scan-ink-2)}
+.ds-legend i{display:inline-block;width:22px;height:0;border-top:3px solid #6FCF97}
+.ds-legend i.lg-u{border-top:2px dashed #8A929C;margin-left:10px}
+@media (max-width:640px){.ds-panel{grid-template-columns:1fr}}
+.foot .mark-note{margin-top:14px;font-size:13.5px;line-height:1.55;color:var(--ink-3);max-width:34em}
+.preview-note{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--accent-soft);color:var(--ink-2);font-size:13.5px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Home">
+      <span class="brand-text"><span class="brand-word">Gomes Lab</span><span class="brand-sub"><span class="sub-long">The Medical Discovery with Computational Intelligence Lab (MEDICI)</span></span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#news">News</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#discoveries">Discoveries</a></li>
+      <li><a href="#building">Projects</a></li>
+      <li><a href="#funding">Funding</a></li>
+      <li><a href="#people">People</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a class="pill" href="#join">Join the lab</a></li>
+    </ul>
+  </div>
+</header>
+
+<main class="shell">
+
+  <section class="hero" id="top" aria-labelledby="h1">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span>The Medical Discovery with Computational Intelligence Lab (MEDICI)</span><span>Stanford Medicine</span></p>
+        <h1 id="h1">AI for medical discovery, from causes to care.</h1>
+        <p class="lede">We build AI that learns from imaging, genomes and health records across hundreds of thousands of people. AI scientists find what causes disease and which targets could treat it. AI agents help clinicians choose the next step in a patient's care. We start with the heart.</p>
+        <div class="cta">
+          <a class="btn btn-light" href="#discoveries">See our work <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+        <div class="backers">
+          <span class="k">Supported by</span>
+          <span class="b">American Heart Association</span>
+          <span class="b">NIH <small>NHLBI</small></span>
+          <span class="b">ARPA-H</span>
+        </div>
+      </div>
+      <div class="hero-viz">
+        <div class="show" id="show">
+          <div class="show-head"><p class="show-k">Three axes toward end-to-end automated biobank mining</p><a href="#building">All current projects <span aria-hidden="true">↓</span></a></div>
+          <div class="show-tabs" role="tablist" aria-label="Three axes of our work">
+            <button type="button" role="tab" id="st-fib" aria-selected="true" aria-controls="sp-fib"><span>Biology</span>Myocardial fibrosis</button>
+            <button type="button" role="tab" id="st-sabre" aria-selected="false" aria-controls="sp-sabre"><span>Infrastructure</span>NHLBI-AI · SABRE</button>
+            <button type="button" role="tab" id="st-dtw" aria-selected="false" aria-controls="sp-dtw"><span>Methods</span>DrugTargetWorld</button>
+          </div>
+
+          <div class="show-panel" id="sp-fib" role="tabpanel" aria-labelledby="st-fib">
+            <div class="fib-steps" role="group" aria-label="Steps of the fibrosis study">
+              <button type="button" data-step="0" aria-pressed="true"><span>Step 1</span>Measure</button>
+              <button type="button" data-step="1" aria-pressed="false"><span>Step 2</span>Learn</button>
+              <button type="button" data-step="2" aria-pressed="false"><span>Step 3</span>Genes</button>
+              <button type="button" data-step="3" aria-pressed="false"><span>Step 4</span>Causes</button>
+            </div>
+            <figure class="show-fig">
+              <img id="fibImg" src="img/fig/fibrosis-framework.webp" alt="Study pipeline: U-Net segmentation of native T1 maps, a variational autoencoder of T1 patterns, T1 distribution metrics, then genetic, epidemiological and causal analyses." width="1784" height="1296">
+              <div class="funnel" id="fibFunnel" hidden>
+                <div class="f-row"><b>About 3,000</b><span>blood proteins tested with Mendelian randomization</span></div>
+                <div class="f-arrow" aria-hidden="true">↓</div>
+                <div class="f-row f-top"><span class="f-k">Leading candidates</span><span class="f-p">Cathepsin S (CTSS)</span><span class="f-p">ECM1</span><span class="f-p">FKBPL</span></div>
+              </div>
+            </figure>
+            <p class="show-cap" id="fibCap" aria-live="polite">A U-Net outlines the heart muscle in 50,239 UK Biobank native T1 maps, where longer T1 can signal diffuse fibrosis. This is the full pipeline, from scan to causal proteins.</p>
+            <div class="show-foot"><button type="button" class="show-next" id="fibNext">Next step <span aria-hidden="true">→</span></button><a href="https://www.medrxiv.org/content/10.1101/2025.12.13.25342200" target="_blank" rel="noopener">Read the preprint <span aria-hidden="true">↗</span></a></div>
+          </div>
+
+          <div class="show-panel" id="sp-sabre" role="tabpanel" aria-labelledby="st-sabre" hidden>
+            <p class="show-intro">The NHLBI-AI Stanford Data Science Center is building an agentic AI platform inside NHLBI BioData Catalyst, as part of the SABRE Co-Lab. Choose a layer.</p>
+            <div class="stack" role="group" aria-label="Layers of the platform">
+              <button type="button" class="layer" data-layer="0" aria-pressed="false"><b>Community hub</b><span>Webinars, hackathons, shared tools</span></button>
+              <button type="button" class="layer" data-layer="1" aria-pressed="true"><b>Agentic research studio</b><span>AI agents with human review</span></button>
+              <button type="button" class="layer" data-layer="2" aria-pressed="false"><b>Foundation models and omics suite</b><span>Reusable models and tools</span></button>
+              <button type="button" class="layer" data-layer="3" aria-pressed="false"><b>Secure cloud studios</b><span>Reproducible workspaces</span></button>
+              <button type="button" class="layer" data-layer="4" aria-pressed="false"><b>NHLBI BioData Catalyst</b><span>The data foundation</span></button>
+            </div>
+            <p class="show-cap" id="sabreCap" aria-live="polite">AI agents that plan and run analyses on the platform. Every step is logged, so researchers can check it and reproduce it.</p>
+            <div class="show-foot"><a href="https://sabre-colab.stanford.edu" target="_blank" rel="noopener">SABRE Co-Lab website <span aria-hidden="true">↗</span></a></div>
+          </div>
+
+          <div class="show-panel" id="sp-dtw" role="tabpanel" aria-labelledby="st-dtw" hidden>
+            <video id="dtwVideo" controls playsinline preload="none" poster="media/drugtargetworld-poster.webp" width="960" height="540">
+              <source src="media/drugtargetworld-film.mp4" type="video/mp4">
+            </video>
+            <p class="cc" id="dtwCc"></p>
+            <div class="chapters" id="chapters" role="group" aria-label="Jump to a chapter">
+              <button type="button" data-t="2.2">The problem</button>
+              <button type="button" data-t="39.3">A flight simulator</button>
+              <button type="button" data-t="56.24">A simulated world</button>
+              <button type="button" data-t="82.52">Hidden traps</button>
+              <button type="button" data-t="96.6">An AI scientist</button>
+              <button type="button" data-t="105.86">Grading the work</button>
+              <button type="button" data-t="122.4">What comes next</button>
+            </div>
+            <p class="show-cap">How we build simulated biobanks with a known answer key, and why that lets us grade AI scientists. Two and a half minutes, narrated by Bruna Gomes.</p>
+            <div class="show-foot"><a href="https://arxiv.org/abs/2610.09558" target="_blank" rel="noopener">Read the preprint <span aria-hidden="true">↗</span></a><a href="https://github.com/sammargolis/DrugTargetWorld" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="news-h">
+    <header class="sec-head">
+      <p class="sec-k">News</p>
+      <h2 id="news-h">News</h2>
+    </header>
+    <ol class="pubs">
+      <li class="pub"><span class="yr">Nov 2026</span><div class="main">
+        <h3 class="t">Fang Cao wins an ACC/Merck Fellowship award</h3>
+        <p class="nb">Congratulations to Fang, who leads our virtual LGE project, on an American College of Cardiology/Merck Fellowship award, one of only three in the country.</p></div><span class="tag lead">Award</span></li>
+      <li class="pub"><span class="yr">Nov 2026</span><div class="main">
+        <h3 class="t">New discovery worlds at the AI Research Hackathon</h3>
+        <p class="nb">The team joined the AI Research Hackathon in San Francisco to build new simulated worlds where AI scientists practice finding the true causes of disease and are scored on what they get right. <a href="#life">See photos</a></p></div><span class="tag">Hackathon</span></li>
+      <li class="pub"><span class="yr">Oct 2026</span><div class="main">
+        <h3 class="t">The DrugTargetWorld preprint is out</h3>
+        <p class="nb">Sam Margolis's preprint describes simulated biobanks of 54,000 people, each with a hidden causal answer key. Across 20 cardiovascular worlds, the best AI agents found about two thirds of the true causal proteins, but none could reliably reject the misleading ones. <a href="https://arxiv.org/abs/2610.09558" target="_blank" rel="noopener">Read it on arXiv <span aria-hidden="true">↗</span></a></p></div><span class="tag">Preprint</span></li>
+      <li class="pub"><span class="yr">Aug 2026</span><div class="main">
+        <h3 class="t">At the re:Agent hackathon</h3>
+        <p class="nb">Bruna Gomes, Alan Huang and Ethan Chen joined re:Agent in San Francisco, a hackathon on AI agents for biology co-hosted by a team at the Arc Institute with Anthropic and other groups.</p></div><span class="tag">Hackathon</span></li>
+    </ol>
+  </section>
+
+  <section class="section" id="research" aria-labelledby="research-h">
+    <header class="sec-head">
+      <p class="sec-k">Research</p>
+      <h2 id="research-h">Research</h2>
+      <p class="sec-intro">Thousands of signals are linked to every disease, but only a few cause it, and it is rarely clear which treatment will help a given patient. Our work follows one path from data to patients, with AI at every step.</p>
+    </header>
+    <ol class="chain">
+      <li class="step">
+        <div class="step-top"><span class="step-n">01</span><h3>Measure</h3></div>
+        <p class="step-lead">Turn data into signals.</p>
+        <p class="body">Deep learning and foundation models turn imaging, ECGs, omics and health records from hundreds of thousands of people into precise measures of health and disease.</p>
+        <ul class="chips"><li>Cardiac imaging</li><li>Foundation models</li><li>Multi-omics</li></ul>
+      </li>
+      <li class="step">
+        <div class="step-top"><span class="step-n">02</span><h3>Explain</h3></div>
+        <p class="step-lead">Separate cause from coincidence.</p>
+        <p class="body">Genes are assigned at conception, so they work like a natural randomized trial. With human genetics and causal inference, we find which molecules drive disease and which only travel with it.</p>
+        <ul class="chips"><li>Human genetics</li><li>Mendelian randomization</li><li>Causal discovery</li></ul>
+      </li>
+      <li class="step">
+        <div class="step-top"><span class="step-n">03</span><h3>Test</h3></div>
+        <p class="step-lead">Check what holds up.</p>
+        <p class="body">We check every claim, including those of our AI scientists. Claims are tested first in simulated biobanks where the true answer is known, then in independent cohorts, and the strongest candidates move on to experiments in the lab, starting with cathepsin S in cardiac fibroblasts.</p>
+        <ul class="chips"><li>Simulated biobanks</li><li>Replication</li><li>Experimental validation</li></ul>
+      </li>
+      <li class="step">
+        <div class="step-top"><span class="step-n">04</span><h3>Deliver</h3></div>
+        <p class="step-lead">Bring it to the bedside.</p>
+        <p class="body">Bruna Gomes practices heart failure and transplant cardiology at Stanford, and many of our questions start in clinic. We build AI agents that support medical decisions and, with ARPA-H, the supervisor that keeps clinical AI agents safe.</p>
+        <ul class="chips"><li>Decision support</li><li>Safe clinical AI</li><li>Heart failure</li></ul>
+      </li>
+    </ol>
+    <div class="agentic"><span class="agentic-k">Across every step</span><p><b>Agentic AI.</b> We build AI scientists that can run this whole chain on their own, and the benchmarks that show when to trust them.</p></div>
+  </section>
+
+  <section class="section" id="discoveries" aria-labelledby="disc-h">
+    <header class="sec-head">
+      <p class="sec-k">Discoveries</p>
+      <h2 id="disc-h">Discoveries</h2>
+      <p class="sec-intro">Three studies set the direction of the lab. DeepFlow measures blood flow through the heart at population scale, our fibrosis study maps where fibrosis hides in the heart muscle, and Kosmos is an AI scientist that reached a cardiovascular finding on its own.</p>
+    </header>
+
+    <div class="cases">
+      <article class="case" id="deepflow">
+        <figure class="fig case-media">
+          <div class="tabs" role="tablist" aria-label="DeepFlow figures">
+            <button type="button" role="tab" aria-selected="true" aria-controls="df-a">How DeepFlow works</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="df-b">What it measures</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="df-c">Genetics</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="df-d">Causal inference</button>
+          </div>
+          <div class="panel" id="df-a" role="tabpanel"><button class="zoom" type="button" data-full="img/fig/deepflow-pipeline.webp" data-cap="In DeepFlow, a deep-learning model segments the aorta on cine images, the masks are applied to velocity-encoded phase-contrast images, and flow over the cardiac cycle yields forward, net and regurgitant volumes and peak velocities."><img src="img/fig/deepflow-pipeline.webp" alt="DeepFlow pipeline from cine, magnitude and velocity-encoded MRI series through segmentation and masking to flow curves and volume outputs." loading="lazy" width="1800" height="1800"></button></div>
+          <div class="panel" id="df-b" role="tabpanel" hidden><button class="zoom" type="button" data-full="img/fig/deepflow-definitions.webp" data-cap="DeepFlow measures total, forward and net left ventricular stroke volume, mitral and aortic regurgitation, and peak forward and regurgitant velocities."><img src="img/fig/deepflow-definitions.webp" alt="Diagrams defining stroke volumes, regurgitant volumes and peak velocities from blood flow at the aortic annulus." loading="lazy" width="1800" height="1655"></button></div>
+          <div class="panel" id="df-c" role="tabpanel" hidden><button class="zoom" type="button" data-full="img/fig/deepflow-gwas.webp" data-cap="Genome-wide association studies of forward peak velocity at the aortic annulus (A) and aortic annulus area (B). Shared signals near ELN, FBN1, ULK4 and PRDM6."><img src="img/fig/deepflow-gwas.webp" alt="Two Manhattan plots, forward peak velocity and aortic annulus area, both with the top signal near ELN." loading="lazy" width="1380" height="819"></button></div>
+          <div class="panel" id="df-d" role="tabpanel" hidden><button class="zoom" type="button" data-full="img/fig/deepflow-mr.webp" data-cap="Mendelian randomization with CAUSE: genetically larger aortic annulus area causally increases aortic valve regurgitation fraction."><img src="img/fig/deepflow-mr.webp" alt="CAUSE Mendelian randomization plots of variant effects on aortic annulus area against aortic valve regurgitation fraction." loading="lazy" width="1465" height="819"></button></div>
+          <figcaption><span>From phase-contrast MRI to flow volumes, loci and a causal effect.</span><span class="src">Gomes et al. · Nature Genetics 2024</span></figcaption>
+        </figure>
+        <div class="case-text">
+          <div class="meta"><span class="tag">Nature Genetics · 2024</span></div>
+          <h3>The genetics of blood flow through the heart.</h3>
+          <p class="body">Bruna Gomes built DeepFlow, a deep-learning system that reads phase-contrast MRI and measures how much blood moves forward and backward through the aortic valve with every beat.</p>
+          <p class="body">Run on nearly 38,000 UK Biobank participants, it enabled a genome-wide study of dynamic flow volumes. Signals near <i>ELN</i>, <i>FBN1</i> and <i>ULK4</i> pointed to connective tissue and blood pressure, and Mendelian randomization showed that a larger aortic root causes more valve leakage.</p>
+          <div class="stats">
+            <div class="stat"><b>~38k</b><span>flow MRIs analyzed</span></div>
+            <div class="stat"><b>28</b><span>loci for forward velocity</span></div>
+            <div class="stat"><b>ELN</b><span>top signal for forward velocity</span></div>
+          </div>
+          <div class="links">
+            <a href="https://pubmed.ncbi.nlm.nih.gov/38082205/" target="_blank" rel="noopener">Read the paper <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/Urban90/deepFlow" target="_blank" rel="noopener">DeepFlow code <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="case flip" id="fibrosis">
+        <figure class="fig case-media">
+          <div class="fig-grid">
+            <button class="zoom" type="button" data-full="img/fig/fibrosis-attention.webp" data-cap="Attention maps showing where each dimension of the variational autoencoder looks inside the myocardium of a native T1 map."><img src="img/fig/fibrosis-attention.webp" alt="Grid of attention maps over the heart muscle ring, one per latent dimension, from blue (low) to red (high)." loading="lazy" width="898" height="839"></button>
+            <div class="fig-grid two">
+              <button class="zoom" type="button" data-full="img/fig/fibrosis-manhattan.webp" data-cap="GWAS of mean myocardial T1 relaxation time. The strongest signal is at SOD2."><img src="img/fig/fibrosis-manhattan.webp" alt="Manhattan plot for mean T1 relaxation time with top signals at SOD2, CAMK2D and GSS." loading="lazy" width="808" height="378"></button>
+              <button class="zoom" type="button" data-full="img/fig/fibrosis-framework.webp" data-cap="The analysis framework: U-Net segmentation, a variational autoencoder of T1 spatial patterns, T1 distribution metrics, then genomic, epidemiological and causal analyses."><img src="img/fig/fibrosis-t1map.webp" alt="A native T1 map of the heart muscle with high and low T1 regions marked." loading="lazy" width="380" height="188"></button>
+            </div>
+          </div>
+          <figcaption><span>Attention maps, the T1 genome-wide scan, and a native T1 map.</span><span class="src">Reddy, …, Gomes*, Ashley* · 2025</span></figcaption>
+        </figure>
+        <div class="case-text">
+          <div class="meta"><span class="tag">Preprint · medRxiv 2025</span></div>
+          <h3>Where fibrosis hides in a T1 map.</h3>
+          <p class="body">Most genetic studies of fibrosis average T1 over the septum. We trained a U-Net and a variational autoencoder on 50,239 UK Biobank T1 maps to keep the spatial pattern, and some of those patterns predicted survival.</p>
+          <p class="body">Proteome-wide Mendelian randomization then pointed to circulating proteins such as cathepsin S, ECM1 and FKBPL, and several already have drugs in development. We are testing cathepsin S first. Avery Wang treats cardiac fibroblasts, the cells that lay down scar in the heart, with the active enzyme at several doses and time points, to learn whether it pushes them toward fibrosis.</p>
+          <div class="stats">
+            <div class="stat"><b>50,239</b><span>T1 maps</span></div>
+            <div class="stat"><b>~3,000</b><span>proteins tested</span></div>
+            <div class="stat"><b>16</b><span>learned spatial features</span></div>
+          </div>
+          <p class="people-line">Led by <b>Shriya Reddy</b>, with Fang Cao, Roger Xia, Shaun Loong and Ethan Chen. Experiments by <b>Avery Wang</b>, with guidance from Zaniar Ghazizadeh, Yuta Yamamoto and Rani Agrawal.</p>
+          <div class="links"><a href="https://www.medrxiv.org/content/10.1101/2025.12.13.25342200" target="_blank" rel="noopener">Read the preprint <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+
+      <article class="case" id="kosmos">
+        <figure class="fig case-media">
+          <button class="zoom" type="button" data-full="img/fig/kosmos-sod2.webp" data-cap="Kosmos proposes SOD2 as a candidate protective protein in myocardial fibrosis, and its Mendelian randomization closely matches the human analysis (R² = 0.998)."><img src="img/fig/kosmos-sod2.webp" alt="Kosmos figure: the AI's Mendelian randomization volcano plot with SOD2 on top, its mechanistic hypothesis, and a near-perfect match with the human analysis." loading="lazy" width="1480" height="1385"></button>
+          <figcaption><span>Kosmos's own analysis (blue) against the human validation (orange).</span><span class="src">Mitchener et al. · arXiv 2025</span></figcaption>
+        </figure>
+        <div class="case-text">
+          <div class="meta"><span class="tag">arXiv · 2025</span></div>
+          <h3>An AI scientist takes on myocardial fibrosis.</h3>
+          <p class="body">Kosmos is an AI scientist that runs a whole investigation on its own. It reads the literature, writes and runs the analysis, and writes up what it finds. Bruna Gomes led its cardiovascular finding.</p>
+          <p class="body">Given only public genetic data on myocardial T1 and blood proteins, Kosmos ran Mendelian randomization by itself, matched our manual analysis almost exactly, and proposed that more circulating SOD2 protects against fibrosis. We are now testing that mechanism in human heart cells.</p>
+          <div class="stats">
+            <div class="stat"><b>0.998</b><span>R² against human analysis</span></div>
+            <div class="stat"><b>31</b><span>proteins found by both</span></div>
+            <div class="stat"><b>SOD2</b><span>candidate protein Kosmos prioritized</span></div>
+          </div>
+          <div class="links"><a href="https://arxiv.org/abs/2511.02824" target="_blank" rel="noopener">Read the preprint <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="building" aria-labelledby="build-h">
+    <header class="sec-head">
+      <p class="sec-k">Now building</p>
+      <h2 id="build-h">Current projects</h2>
+      <p class="sec-intro">We are building simulated worlds where AI scientists practice finding causes, a way to see scar on cardiac MRI without a contrast injection, and AI agents that learn to choose the next step in a patient's care. We are also finishing a study of how physical activity shapes the heart, the brain and the body.</p>
+    </header>
+
+    <div class="cases">
+      <article class="case" id="simulated-biobanks">
+        <figure class="fig case-media">
+          <div class="tabs" role="tablist" aria-label="Simulated biobank figures">
+            <button type="button" role="tab" aria-selected="true" aria-controls="sim-o">How it works</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="sim-a">A simulated world</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="sim-b">Nine causal traps</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="sim-c">First results</button>
+          </div>
+          <div class="panel" id="sim-o" role="tabpanel"><button class="zoom" type="button" data-full="img/fig/sim-overview.webp" data-cap="How a simulated biobank works. A hidden causal model generates participants, omics and clinical measurements, and the agent analyzes what it observes and is scored against the answer key."><img src="img/fig/sim-overview.webp" alt="Schematic: a hidden causal model feeds a synthetic population, omics data and clinical modalities to an AI agent, whose claims are checked against the answer key." loading="lazy" width="1442" height="696"></button></div>
+          <div class="panel" id="sim-a" role="tabpanel" hidden><button class="zoom" type="button" data-full="img/fig/sim-world.webp" data-cap="In one simulated world, a hidden causal model generates 54,000 synthetic participants with cardiac MRI, T1 maps, genotypes, RNA, ECG, repeat MRI and angiograms."><img src="img/fig/sim-world.webp" alt="Synthetic participants' cardiac MRI frames, native T1 rings, genotype calls, RNA expression, an ECG trace and a coronary angiogram." loading="lazy" width="1024" height="1280"></button></div>
+          <div class="panel" id="sim-b" role="tabpanel" hidden><button class="zoom" type="button" data-full="img/fig/sim-traps.webp" data-cap="The nine causal traps planted in the worlds, from confounding and reverse causation to batch effects and instrument pleiotropy."><img src="img/fig/sim-traps.webp" alt="Illustrated grid of nine causal traps such as confounding, reverse causation and imaging batch effects." loading="lazy" width="1736" height="970"></button></div>
+          <div class="panel" id="sim-c" role="tabpanel" hidden><button class="zoom" type="button" data-full="img/fig/sim-results.webp" data-cap="Overall benchmark performance across 20 worlds and three laboratory budgets. The best systems find some of the causes, and most find almost none."><img src="img/fig/sim-results.webp" alt="Dot plot of mean episode scores for nine AI systems, with the top two near 40 out of 100 and most below 15." loading="lazy" width="1024" height="783"></button></div>
+          <figcaption><span>Figures from the DrugTargetWorld project.</span><span class="src">Margolis, …, Gomes · arXiv 2026</span></figcaption>
+        </figure>
+        <div class="case-text">
+          <div class="meta"><span class="tag">Preprint · arXiv 2026</span></div>
+          <h3>A flight simulator for drug discovery.</h3>
+          <p class="body">AI agents can now write code, run a genetic analysis and propose a drug target on their own. The hard part is knowing when to believe them, so we build worlds where we already know the answer.</p>
+          <p class="body">Each simulated biobank starts from a hidden causal program that generates 54,000 people, their genes and proteins, and the MRIs, ECGs and health records their disease produces. We plant decoys and nine kinds of causal traps. The framework, <b>DrugTargetWorld</b>, scores whether an agent finds the true targets and the right direction to push them, and the same worlds work as a training ground.</p>
+          <div class="stats">
+            <div class="stat"><b>20</b><span>simulated worlds</span></div>
+            <div class="stat"><b>54,000</b><span>people per world</span></div>
+            <div class="stat"><b>~40</b><span>best mean score of 100</span></div>
+          </div>
+          <p class="people-line">Led by <b>Sam Margolis</b>, with Alan Huang and Ethan Chen.</p>
+          <div class="links">
+            <a href="https://arxiv.org/abs/2610.09558" target="_blank" rel="noopener">Read the preprint <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/sammargolis/DrugTargetWorld" target="_blank" rel="noopener">DrugTargetWorld code <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="gates" aria-labelledby="gates-h">
+      <div class="gates-head">
+        <h4 id="gates-h">Five gates to real patients' data</h4>
+        <p>A score in a simulated world is only the first test. Each gate has its own success criterion, and transfer to real biobanks is still ahead of us.</p>
+      </div>
+      <ol class="gate-list">
+        <li data-state="built"><span class="gs">Built</span><b><span class="gn">1</span>Simulate</b><span class="gd">Worlds with known causal truth.</span></li>
+        <li data-state="progress"><span class="gs">In progress</span><b><span class="gn">2</span>Train</b><span class="gd">Learn on some worlds, test on hidden ones.</span></li>
+        <li data-state="planned"><span class="gs">Next</span><b><span class="gn">3</span>Implant</b><span class="gd">Plant known effects into real cohort data.</span></li>
+        <li data-state="planned"><span class="gs">Next</span><b><span class="gn">4</span>Freeze</b><span class="gd">Lock the system, then run it on real data in shadow mode.</span></li>
+        <li data-state="planned"><span class="gs">Next</span><b><span class="gn">5</span>Validate</b><span class="gd">Replicate in a second biobank, then test in the lab.</span></li>
+      </ol>
+      <p class="guard"><span>Approved secure access</span><span>No raw data leave the enclave</span><span>Every action logged</span><span>Pre-registered criteria</span><span>Human sign-off</span></p>
+    </div>
+
+    <div class="cases">
+      <article class="case flip" id="virtual-lge">
+        <figure class="diptych case-media">
+          <div class="dip-panels">
+            <div class="dip"><img src="img/fig/real-t1.webp" alt="Short-axis native T1 map of the heart, taken before contrast." loading="lazy" width="600" height="600"><span class="dip-k">Before contrast</span></div>
+            <span class="dip-arrow" aria-hidden="true">→</span>
+            <div class="dip"><img src="img/fig/real-lge.webp" alt="LGE image of the same patient after contrast." loading="lazy" width="600" height="600"><span class="dip-k">LGE</span></div>
+          </div>
+          <figcaption>A real case from a public study: the native T1 map taken before contrast, and the LGE image of the same patient after contrast, where scar appears bright. Our model learns to predict the image on the right from scans like the one on the left. Images from <a href="https://doi.org/10.1186/s12968-021-00736-1" target="_blank" rel="noopener">Raucci et al., J Cardiovasc Magn Reson 2021</a>, cropped, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</figcaption>
+        </figure>
+        <div class="case-text">
+          <div class="meta"><span class="tag lead">In development</span><span class="tag">Stanford cardiac MRI</span></div>
+          <h3>Seeing scar without gadolinium.</h3>
+          <p class="body">Late gadolinium enhancement, or LGE, is how cardiologists see scar in the heart. The injection and extra images add 20 to 30 minutes to a scan, and most patients turn out to have no scar at all.</p>
+          <p class="body">Fang Cao leads our generative model that predicts the enhanced images from the scans taken before contrast. It is being developed on Stanford cardiac MRI across eight diseases that together make up most referrals, and the next step is testing it live in the MRI suite.</p>
+          <div class="stats">
+            <div class="stat"><b>8</b><span>heart diseases</span></div>
+            <div class="stat"><b>20–30</b><span>minutes of scan time at stake</span></div>
+            <div class="stat"><b>Live</b><span>MRI-suite test is next</span></div>
+          </div>
+          <p class="people-line">Led by <b>Fang Cao</b>, with Jackie Wei.</p>
+        </div>
+      </article>
+      <article class="case" id="decision-support">
+        <figure class="diptych case-media ds" id="ds">
+          <svg class="ds-svg" viewBox="0 0 640 360" role="img" aria-label="Illustration: health records and imaging are encoded into a learned map of patient states. From the same starting point, usual care drifts toward the higher-risk region, while the trained agent's four decisions move the patient toward the more stable region.">
+            <defs>
+              <radialGradient id="dsGood" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2F97AA" stop-opacity=".42"/><stop offset="1" stop-color="#2F97AA" stop-opacity="0"/></radialGradient>
+              <radialGradient id="dsRisk" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#E84052" stop-opacity=".38"/><stop offset="1" stop-color="#E84052" stop-opacity="0"/></radialGradient>
+              <clipPath id="dsClip"><rect x="182" y="18" width="446" height="324" rx="10"/></clipPath>
+              <marker id="dsArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#7F8893"/></marker>
+            </defs>
+            <g class="ds-in">
+              <text x="70" y="78" text-anchor="middle">Health records</text>
+              <line x1="24" y1="100" x2="118" y2="100" stroke="#7F8893" stroke-width="1.5"/>
+              <g stroke="#4A525C" stroke-width="1"><line x1="30" y1="94" x2="30" y2="106"/><line x1="44" y1="94" x2="44" y2="106"/><line x1="63" y1="94" x2="63" y2="106"/><line x1="79" y1="94" x2="79" y2="106"/><line x1="96" y1="94" x2="96" y2="106"/><line x1="112" y1="94" x2="112" y2="106"/></g>
+              <circle cx="37" cy="100" r="3.2" fill="#2F97AA"/><circle cx="58" cy="100" r="3.2" fill="#F2A04C"/><circle cx="71" cy="100" r="3.2" fill="#2F97AA"/><circle cx="88" cy="100" r="3.2" fill="#E84052"/><circle cx="104" cy="100" r="3.2" fill="#F2A04C"/>
+              <text x="70" y="196" text-anchor="middle">Imaging</text>
+              <circle cx="70" cy="244" r="28" fill="none" stroke="#C9D0D7" stroke-width="2.4"/>
+              <circle cx="74" cy="244" r="14" fill="none" stroke="#C9D0D7" stroke-width="2.4"/>
+              <path d="M124 104 C 150 112, 156 150, 176 166" fill="none" stroke="#7F8893" stroke-width="1.4" marker-end="url(#dsArrow)"/>
+              <path d="M104 236 C 140 226, 152 196, 176 182" fill="none" stroke="#7F8893" stroke-width="1.4" marker-end="url(#dsArrow)"/>
+              <text x="146" y="180" text-anchor="middle" class="ds-small">encode</text>
+            </g>
+            <rect x="182" y="18" width="446" height="324" rx="10" fill="none" stroke="rgba(237,240,243,.14)"/>
+            <g clip-path="url(#dsClip)">
+            <ellipse cx="262" cy="96" rx="120" ry="84" fill="url(#dsGood)"/>
+            <ellipse cx="556" cy="286" rx="120" ry="84" fill="url(#dsRisk)"/>
+            <g class="ds-dots" fill="#C9D0D7" fill-opacity=".5"><circle cx="357.4" cy="112.7" r="1.8"/><circle cx="548.3" cy="215.6" r="1.8"/><circle cx="377.7" cy="114.5" r="1.8"/><circle cx="378.9" cy="156.4" r="1.8"/><circle cx="551.9" cy="214.4" r="1.8"/><circle cx="558.5" cy="304.2" r="1.8"/><circle cx="419.6" cy="222.4" r="2.2"/><circle cx="355.7" cy="195.1" r="2.6"/><circle cx="519.8" cy="258.0" r="1.8"/><circle cx="250.1" cy="104.1" r="1.8"/><circle cx="420.8" cy="195.9" r="1.8"/><circle cx="416.8" cy="216.4" r="2.6"/><circle cx="367.0" cy="183.7" r="2.2"/><circle cx="410.1" cy="145.0" r="1.8"/><circle cx="509.8" cy="256.2" r="2.6"/><circle cx="525.1" cy="219.0" r="2.2"/><circle cx="554.9" cy="249.8" r="2.6"/><circle cx="383.6" cy="174.2" r="2.6"/><circle cx="373.2" cy="165.6" r="2.2"/><circle cx="273.5" cy="106.5" r="2.6"/><circle cx="251.2" cy="81.0" r="2.6"/><circle cx="469.8" cy="238.8" r="2.6"/><circle cx="250.4" cy="95.6" r="2.2"/><circle cx="395.2" cy="176.4" r="2.6"/><circle cx="331.8" cy="142.7" r="2.6"/><circle cx="597.8" cy="278.1" r="2.2"/><circle cx="539.0" cy="285.7" r="2.2"/><circle cx="220.0" cy="86.1" r="1.8"/><circle cx="296.4" cy="124.3" r="2.2"/><circle cx="395.6" cy="106.3" r="2.2"/><circle cx="230.8" cy="116.9" r="1.8"/><circle cx="533.8" cy="237.7" r="2.6"/><circle cx="311.2" cy="150.4" r="2.2"/><circle cx="586.7" cy="266.6" r="1.8"/><circle cx="537.1" cy="242.1" r="1.8"/><circle cx="391.0" cy="137.3" r="2.2"/><circle cx="445.0" cy="208.1" r="2.6"/><circle cx="583.8" cy="265.2" r="2.6"/><circle cx="509.3" cy="158.4" r="2.6"/><circle cx="531.4" cy="223.7" r="2.2"/><circle cx="354.1" cy="180.0" r="2.2"/><circle cx="358.7" cy="124.2" r="1.8"/><circle cx="240.1" cy="119.9" r="2.2"/><circle cx="441.4" cy="217.3" r="1.8"/><circle cx="539.7" cy="274.0" r="2.2"/><circle cx="570.8" cy="290.7" r="2.6"/><circle cx="382.1" cy="106.0" r="2.2"/><circle cx="424.7" cy="133.4" r="2.2"/><circle cx="330.2" cy="108.0" r="2.6"/><circle cx="272.5" cy="103.7" r="2.6"/><circle cx="331.8" cy="133.2" r="2.6"/><circle cx="538.6" cy="266.6" r="2.2"/><circle cx="546.9" cy="290.5" r="2.2"/><circle cx="479.1" cy="287.6" r="2.2"/><circle cx="452.5" cy="218.0" r="2.6"/><circle cx="558.3" cy="191.1" r="1.8"/><circle cx="523.1" cy="254.3" r="2.6"/><circle cx="527.2" cy="235.1" r="2.6"/><circle cx="229.9" cy="74.4" r="2.6"/><circle cx="460.6" cy="178.8" r="2.2"/><circle cx="436.9" cy="85.7" r="2.2"/><circle cx="231.7" cy="115.3" r="1.8"/><circle cx="310.3" cy="108.8" r="2.6"/><circle cx="599.8" cy="268.2" r="2.6"/><circle cx="509.1" cy="295.6" r="2.6"/><circle cx="493.8" cy="170.7" r="1.8"/><circle cx="383.2" cy="199.1" r="1.8"/><circle cx="378.5" cy="170.2" r="2.6"/><circle cx="363.6" cy="162.7" r="2.2"/><circle cx="507.5" cy="217.4" r="1.8"/><circle cx="416.6" cy="238.7" r="2.6"/><circle cx="535.0" cy="241.7" r="2.2"/><circle cx="453.3" cy="234.0" r="1.8"/><circle cx="518.1" cy="246.6" r="2.6"/><circle cx="561.2" cy="288.3" r="2.2"/><circle cx="601.2" cy="267.0" r="1.8"/><circle cx="332.4" cy="127.9" r="2.2"/><circle cx="448.0" cy="148.7" r="1.8"/><circle cx="242.3" cy="81.7" r="2.6"/><circle cx="401.3" cy="257.4" r="2.6"/><circle cx="396.6" cy="129.4" r="2.6"/><circle cx="268.2" cy="115.2" r="2.6"/><circle cx="218.5" cy="85.3" r="1.8"/><circle cx="514.8" cy="232.6" r="1.8"/><circle cx="258.1" cy="148.8" r="2.6"/><circle cx="455.9" cy="250.8" r="1.8"/><circle cx="546.7" cy="270.0" r="1.8"/><circle cx="309.3" cy="128.5" r="2.6"/><circle cx="420.2" cy="117.2" r="1.8"/><circle cx="521.0" cy="209.1" r="2.6"/><circle cx="574.1" cy="300.3" r="2.6"/><circle cx="405.7" cy="190.9" r="2.6"/><circle cx="504.2" cy="276.1" r="2.6"/><circle cx="560.9" cy="295.3" r="2.2"/><circle cx="559.8" cy="256.5" r="2.2"/><circle cx="398.2" cy="144.7" r="1.8"/><circle cx="306.9" cy="102.6" r="2.2"/><circle cx="521.8" cy="227.8" r="2.6"/><circle cx="455.2" cy="219.5" r="2.2"/><circle cx="272.6" cy="164.4" r="1.8"/><circle cx="316.7" cy="241.3" r="1.8"/><circle cx="286.3" cy="93.5" r="2.2"/><circle cx="365.2" cy="127.4" r="1.8"/><circle cx="512.9" cy="190.8" r="2.2"/><circle cx="486.3" cy="218.4" r="2.2"/><circle cx="330.2" cy="163.6" r="1.8"/><circle cx="249.1" cy="113.8" r="1.8"/><circle cx="594.5" cy="265.6" r="1.8"/><circle cx="567.5" cy="254.8" r="1.8"/><circle cx="335.3" cy="104.3" r="2.6"/><circle cx="540.1" cy="227.1" r="2.2"/><circle cx="352.3" cy="189.6" r="2.2"/><circle cx="477.7" cy="230.2" r="1.8"/><circle cx="329.3" cy="121.4" r="1.8"/><circle cx="311.3" cy="142.3" r="1.8"/><circle cx="460.4" cy="203.5" r="1.8"/><circle cx="239.8" cy="90.5" r="1.8"/><circle cx="378.9" cy="186.0" r="2.2"/><circle cx="472.3" cy="173.4" r="1.8"/><circle cx="418.6" cy="182.1" r="1.8"/><circle cx="327.9" cy="109.3" r="1.8"/><circle cx="291.3" cy="119.0" r="1.8"/><circle cx="343.8" cy="106.7" r="2.6"/><circle cx="467.9" cy="222.6" r="2.2"/><circle cx="411.6" cy="183.1" r="1.8"/><circle cx="595.4" cy="233.3" r="2.2"/><circle cx="486.5" cy="179.3" r="2.6"/><circle cx="516.0" cy="279.5" r="2.6"/><circle cx="315.1" cy="91.2" r="1.8"/><circle cx="363.2" cy="119.1" r="2.6"/><circle cx="249.9" cy="134.9" r="2.2"/><circle cx="588.8" cy="283.4" r="2.6"/><circle cx="495.1" cy="235.6" r="2.2"/><circle cx="406.8" cy="121.2" r="2.2"/><circle cx="554.8" cy="246.2" r="2.6"/><circle cx="223.0" cy="100.0" r="1.8"/><circle cx="267.6" cy="120.9" r="2.2"/><circle cx="588.4" cy="276.3" r="2.6"/><circle cx="378.1" cy="78.7" r="1.8"/><circle cx="362.5" cy="131.7" r="1.8"/><circle cx="359.1" cy="119.6" r="2.6"/><circle cx="304.0" cy="97.7" r="2.6"/><circle cx="538.2" cy="194.6" r="1.8"/><circle cx="388.2" cy="125.5" r="1.8"/><circle cx="360.9" cy="165.5" r="1.8"/><circle cx="463.6" cy="157.6" r="2.6"/><circle cx="560.4" cy="222.6" r="2.6"/><circle cx="397.8" cy="101.5" r="2.2"/><circle cx="475.6" cy="250.5" r="2.6"/><circle cx="461.8" cy="208.5" r="1.8"/><circle cx="524.2" cy="258.0" r="2.2"/><circle cx="474.3" cy="263.7" r="2.6"/><circle cx="253.1" cy="129.3" r="1.8"/><circle cx="526.3" cy="255.9" r="2.6"/><circle cx="508.2" cy="261.8" r="2.6"/><circle cx="264.6" cy="186.1" r="1.8"/><circle cx="208.4" cy="121.1" r="2.2"/><circle cx="498.9" cy="308.4" r="2.6"/><circle cx="315.5" cy="115.1" r="2.2"/><circle cx="231.9" cy="50.6" r="2.6"/><circle cx="227.3" cy="132.0" r="2.2"/><circle cx="311.1" cy="128.8" r="1.8"/></g>
+            </g>
+            <text x="198" y="40" class="ds-small">Learned representation of patient states</text>
+            <text x="246" y="70" class="ds-zone good">More stable</text>
+            <text x="560" y="328" class="ds-zone risk" text-anchor="middle">Higher risk</text>
+            <path id="dsUsual" class="ds-usual" d="M395 176 L431 205 L468 236 L508 262 L548 287"/>
+            <path id="dsAgent" class="ds-agent" d="M395 176 L370 150 L337 128 L300 108 L266 92"/>
+            <g class="ds-mk" data-i="1"><circle cx="395" cy="176" r="9"/><text x="395" y="180">1</text></g><g class="ds-mk" data-i="2"><circle cx="370" cy="150" r="9"/><text x="370" y="154">2</text></g><g class="ds-mk" data-i="3"><circle cx="337" cy="128" r="9"/><text x="337" y="132">3</text></g><g class="ds-mk" data-i="4"><circle cx="300" cy="108" r="9"/><text x="300" y="112">4</text></g>
+                        <text x="412" y="172" class="ds-small">Start</text>
+            <circle id="dsDot" cx="0" cy="0" r="7" class="ds-dot" style="transform:translate(266px,92px)"/>
+          </svg>
+          <div class="ds-panel">
+            <div>
+              <p class="ds-h">The agent's decisions</p>
+              <ol class="ds-log" id="dsLog">
+                <li data-i="1" class="on"><span>Month 0</span>Read the records and the latest MRI</li>
+                <li data-i="2" class="on"><span>Month 1</span>Add a medicine</li>
+                <li data-i="3" class="on"><span>Month 3</span>Adjust the dose</li>
+                <li data-i="4" class="on"><span>Month 6</span>Follow up sooner</li>
+              </ol>
+            </div>
+            <div>
+              <p class="ds-h">Outcomes at one year</p>
+              <div class="ds-meters" id="dsMeters">
+                <div class="ds-m"><span class="ds-ml">Survival <em>higher is better</em></span><span class="ds-bars"><i class="a" style="--v:.82"></i><i class="u" style="--v:.58"></i></span></div>
+                <div class="ds-m"><span class="ds-ml">Hospital stays <em>fewer is better</em></span><span class="ds-bars"><i class="a" style="--v:.34"></i><i class="u" style="--v:.7"></i></span></div>
+                <div class="ds-m"><span class="ds-ml">NT-proBNP, a heart-strain blood test <em>lower is better</em></span><span class="ds-bars"><i class="a" style="--v:.38"></i><i class="u" style="--v:.72"></i></span></div>
+              </div>
+            </div>
+          </div>
+          <div class="ds-ctrl">
+            <button type="button" class="ds-play" id="dsPlay">Play an episode <span aria-hidden="true">▸</span></button>
+            <span class="ds-legend"><i class="lg-a" aria-hidden="true"></i>Trained agent <i class="lg-u" aria-hidden="true"></i>Usual care</span>
+          </div>
+          <figcaption>Illustration, not patient data. Each dot is one patient's state in the learned representation, and the agent learns decisions that move patients toward the more stable region.</figcaption>
+        </figure>
+        <div class="case-text">
+          <div class="meta"><span class="tag lead">In development</span><span class="tag">Medical decision support</span></div>
+          <h3>Training AI agents to make medical decisions.</h3>
+          <p class="body">Caring for a patient with heart failure means making one decision after another, such as which medicine to start, when to change a dose and when to see the patient again. We want AI agents that help clinicians make those decisions well.</p>
+          <p class="body">We start from real patients' health records and imaging and learn a latent representation, a compact summary of how each patient's disease unfolds over time. That representation becomes the training ground for agents, which learn to choose treatments that improve survival, lower hospitalization rates and move biomarkers in the right direction.</p>
+          <p class="people-line">With <b>David Lehmann</b>.</p>
+        </div>
+      </article>
+      <article class="case flip" id="physical-activity">
+        <figure class="diptych case-media">
+            <div class="fib-steps" id="paSteps" style="grid-template-columns:repeat(3,minmax(0,1fr))" role="group" aria-label="Steps of the physical activity study">
+              <button type="button" data-step="0" aria-pressed="true"><span>Step 1</span>Data</button>
+              <button type="button" data-step="1" aria-pressed="false"><span>Step 2</span>Organs</button>
+              <button type="button" data-step="2" aria-pressed="false"><span>Step 3</span>Proteins</button>
+            </div>
+            <figure class="show-fig">
+              <img id="paImg" src="img/fig/pa-data.webp" alt="Study overview: brain, cardiac and abdominal MRI scans, each reduced to ten components, alongside accelerometry, self-reported activity and cardiorespiratory fitness." width="1596" height="696">
+            </figure>
+            <p class="show-cap" id="paCap" aria-live="polite">UK Biobank measured how people move in 100 ways, from walking pace to a week of wrist accelerometer data and a fitness test on a bike. More than 90,000 MRI scans show their brain, heart and abdomen.</p>
+            <div class="show-foot"><button type="button" class="show-next" id="paNext">Next step <span aria-hidden="true">→</span></button><span class="show-note">Reddy, …, Ashley*, Gomes* · in preparation</span></div>
+        </figure>
+        <div class="case-text">
+          <div class="meta"><span class="tag lead">Manuscript in preparation</span><span class="tag">UK Biobank and MoTrPAC</span></div>
+          <h3>How physical activity shapes the organs.</h3>
+          <p class="body">Exercise protects the heart, the brain and metabolism, and no medicine has been able to reproduce all of those benefits. Finding the molecules behind them could point to new treatments. The first step is to learn which effects of activity are real, because people with healthier organs may simply find it easier to move.</p>
+          <p class="body">Shriya Reddy leads our study that uses genetics as a natural experiment in UK Biobank. It links 100 measures of how people move to more than 90,000 MRI scans of the abdomen, heart and brain, and to 2,922 blood proteins. Our first results, presented at the AHA Scientific Sessions in 2025, suggest that a brisk usual walking pace remodels the brain, the heart and metabolic tissues. We are now testing which blood proteins could carry those effects, with follow-up in exercise data from MoTrPAC.</p>
+          <div class="stats">
+            <div class="stat"><b>90,000+</b><span>MRI scans of three organs</span></div>
+            <div class="stat"><b>2,922</b><span>blood proteins tested</span></div>
+            <div class="stat"><b>100</b><span>measures of how people move</span></div>
+          </div>
+          <p class="people-line">Led by <b>Shriya Reddy</b>, with Fang Cao, Roger Xia, Shaun Loong, Ethan Chen and Alan Huang.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="funding" aria-labelledby="funding-h">
+    <header class="sec-head">
+      <p class="sec-k">Funding</p>
+      <h2 id="funding-h">Funding</h2>
+    </header>
+    <div class="grants">
+      <article class="grant">
+        <div class="g-top"><span>American Heart Association</span><span class="yr">2026–2029</span></div>
+        <p class="g-mono">AHA</p>
+        <h3 class="g-title">Career Development Award</h3>
+        <p class="role">Principal Investigator</p>
+        <p class="body">Maps myocardial fibrosis across about 80,000 UK Biobank T1 scans, adds contrast-free virtual ECV and LGE, finds the proteins and metabolites that cause it, benchmarks AI agents against the manual analysis, and tests the top candidates in human iPSC-derived cardiac fibroblasts.</p>
+        <p class="g-foot">Co-mentors Jure Leskovec and Joseph Wu. With James Zou and Julian Luetkens (Bonn).</p>
+      </article>
+      <article class="grant">
+        <div class="g-top"><span>NIH · National Heart, Lung, and Blood Institute</span></div>
+        <p class="g-mono">NHLBI</p>
+        <h3 class="g-title">NHLBI-AI Stanford Data Science Center</h3>
+        <p class="g-sub">From Petabytes to Precision</p>
+        <p class="role">Co-Investigator</p>
+        <p class="body">We are building an agentic AI platform inside NHLBI BioData Catalyst for heart, lung, blood and sleep science. It brings together secure cloud studios where every analysis can be reproduced, foundation models and tools for omics, an agentic research studio, and a community hub for the researchers who use it.</p>
+        <div class="links"><a href="https://sabre-colab.stanford.edu" target="_blank" rel="noopener">SABRE Co-Lab website <span aria-hidden="true">↗</span></a></div>
+        <p class="g-foot">Part of the Stanford Agentic Biomedical Research and Evaluation Co-Lab (SABRE). PI Euan Ashley. MPIs Matthew Wheeler and James Zou.</p>
+      </article>
+      <article class="grant">
+        <div class="g-top"><span>Advanced Research Projects Agency for Health</span></div>
+        <p class="g-mono">ARPA-H</p>
+        <h3 class="g-title">ADVOCATE</h3>
+        <p class="g-sub">Agentic AI-Enabled Cardiovascular Care Transformation</p>
+        <p class="role">Co-Investigator</p>
+        <p class="body">A $62.7M national program to build the first FDA-authorized agentic AI that can join a heart failure patient's care team. The Stanford team is building the supervisory AI, an independent auditor that screens clinical agents' recommendations and flags unsafe ones.</p>
+        <p class="g-foot">One of six teams nationally, with Duke, Kaiser Permanente, Tempus AI, Atman Health and Updoc.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="people" aria-labelledby="people-h">
+    <header class="sec-head">
+      <p class="sec-k">People</p>
+      <h2 id="people-h">People</h2>
+    </header>
+    <div class="pi">
+      <div class="portrait">
+        <img src="img/people/bruna-gomes.webp" alt="Portrait of Bruna Gomes" onerror="this.remove()">
+        <span class="mono-big" aria-hidden="true">BG</span>
+      </div>
+      <div>
+        <h3>Bruna Gomes, MD</h3>
+        <div class="pi-roles">
+          <span>Assistant Professor of Medicine (Cardiovascular Medicine)</span>
+          <span>and, by courtesy, of Biomedical Data Science</span>
+          <span>Advanced heart failure and transplant cardiology</span>
+        </div>
+        <div class="pi-bio">
+          <p>Bruna Gomes trained in medicine at the University of Coimbra, Portugal, and in cardiology at Heidelberg University Hospital, Germany, where she worked across echocardiography, ICU, interventional cardiology and cardiac MRI. She came to Stanford in 2021 to join Euan Ashley's lab, and later completed advanced heart failure and transplant training here.</p>
+          <p>Her postdoctoral work built DeepFlow, a deep-learning system that measures blood flow through the heart on cardiac MRI, and used it to map the genetics of cardiac flow in 37,653 UK Biobank participants, published in <i>Nature Genetics</i>. She opened the lab on July 1, 2026, with a Career Development Award from the American Heart Association, and is a co-investigator on the NHLBI-AI Data Science Center and the ARPA-H ADVOCATE program.</p>
+          <p>Outside the lab, she plays soccer and piano, and composes music.</p>
+        </div>
+        <div class="links">
+          <a href="https://profiles.stanford.edu/bruna-filipa-gomes-botelho-quintas" target="_blank" rel="noopener">Stanford Profile <span aria-hidden="true">↗</span></a>
+          <a href="https://scholar.google.com/citations?user=l5hZ9TQAAAAJ" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
+          <a href="https://orcid.org/0000-0002-3349-927X" target="_blank" rel="noopener">ORCID <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-k"><h3>Team</h3><p>Hover a photo to see it in color.</p></div>
+    <ul class="team" id="team"><!--TEAM--></ul>
+
+
+    <div class="life" id="life">
+      <div class="life-head"><h3>Life in the lab</h3><p>Since 2023, Bruna Gomes has mentored undergraduate, graduate and postdoctoral researchers at Stanford. We also build together at hackathons, most recently re:Agent in August and the AI Research Hackathon in November 2026.</p></div>
+      <div class="life-rows">
+        <div class="life-row">
+          <figure style="--a:0.800"><img src="img/life/kirsten.webp" alt="Bruna Gomes and Kirsten Steffner smiling together in a selfie." loading="lazy" width="720" height="900"><figcaption>With Kirsten Steffner</figcaption></figure>
+          <figure style="--a:1.200"><img src="img/life/shriya-roger.webp" alt="Bruna Gomes with Shriya Reddy and Roger Xia outdoors on a summer evening." loading="lazy" width="1080" height="900"><figcaption>With Shriya Reddy and Roger Xia</figcaption></figure>
+          <figure style="--a:1.200"><img src="img/life/shaun.webp" alt="Bruna Gomes and Shaun Loong sitting on the San Francisco waterfront." loading="lazy" width="1080" height="900"><figcaption>With Shaun Loong in San Francisco</figcaption></figure>
+          <figure style="--a:1.494"><img src="img/life/hack-team.webp" alt="Four team members smiling in front of the AI Research Hackathon screen in San Francisco." loading="lazy" width="1200" height="803"><figcaption>Our team at the AI Research Hackathon, November 2026</figcaption></figure>
+        </div>
+        <div class="life-row">
+          <figure style="--a:0.973"><img src="img/life/hack-whiteboard.webp" alt="Bruna Gomes beside a whiteboard covered with the plan for simulated discovery worlds." loading="lazy" width="1168" height="1200"><figcaption>Sketching simulated worlds on the whiteboard</figcaption></figure>
+          <figure style="--a:1.204"><img src="img/life/reagent-team.webp" alt="Bruna Gomes and team members smiling around a row of monitors at re:Agent." loading="lazy" width="1200" height="997"><figcaption>Our team at re:Agent, August 2026</figcaption></figure>
+          <figure style="--a:1.216"><img src="img/life/reagent-coding.webp" alt="Team members gathered around a monitor, reviewing code together at re:Agent." loading="lazy" width="1200" height="987"><figcaption>Working late at re:Agent</figcaption></figure>
+          <figure style="--a:1.200"><img src="img/life/piano.webp" alt="Bruna Gomes playing piano on a concert hall stage during a rehearsal at the Stanford Symphonic Orchestra and Chorus." loading="lazy" width="1080" height="900"><figcaption>At the Stanford Symphonic Orchestra and Chorus</figcaption></figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="collab">
+      <p class="k">We work and have worked closely with</p>
+      <div class="collab-text">
+        <p><a href="https://www.futurehouse.org" target="_blank" rel="noopener"><b>FutureHouse</b></a> and <a href="https://edisonscientific.com" target="_blank" rel="noopener"><b>Edison Scientific</b></a>, the makers of the Kosmos AI scientist, and with <a href="https://www.blackbox.ai" target="_blank" rel="noopener"><b>Blackbox AI</b></a>, <a href="https://www.benchflow.ai" target="_blank" rel="noopener"><b>BenchFlow</b></a> and the <a href="https://www.nhlbi.nih.gov" target="_blank" rel="noopener"><b>National Heart, Lung, and Blood Institute</b></a> (NHLBI), through the <a href="https://sabre-colab.stanford.edu" target="_blank" rel="noopener">NHLBI-AI initiative</a>. Anthropic's <a href="https://www.anthropic.com/news/ai-for-science-program" target="_blank" rel="noopener"><b>AI for Science</b></a> program supports our AI agent research with Claude credits.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="publications" aria-labelledby="pubs-h">
+    <header class="sec-head">
+      <p class="sec-k">Publications</p>
+      <h2 id="pubs-h">Selected publications</h2>
+    </header>
+    <ol class="pubs">
+      <li class="pub"><span class="yr">2026</span><div class="main">
+        <a class="t" href="https://arxiv.org/abs/2610.09558" target="_blank" rel="noopener">DrugTargetWorld: A synthetic biobank for training and benchmarking AI scientists</a>
+        <p class="au">S Margolis, P Schmiedmayer, A Huang, E Chen, I Bhattacharjee, A Shah, B Viggiano, F Cao, SG Reddy, R Xia, JW O'Sullivan, D Katz, M Wheeler, EA Ashley, <b>B Gomes</b></p>
+        <p class="ve">arXiv</p></div></li>
+      <li class="pub"><span class="yr">2026</span><div class="main">
+        <a class="t" href="https://scholar.google.com/scholar?q=%22When+seronegativity+does+not+mean+silence%22" target="_blank" rel="noopener">When seronegativity does not mean silence: DSA-negative antibody-mediated rejection in heart transplantation</a>
+        <p class="au"><b>B Gomes</b>, KK Khush</p>
+        <p class="ve">Journal of Heart and Lung Transplantation</p></div></li>
+      <li class="pub"><span class="yr">2025</span><div class="main">
+        <a class="t" href="https://arxiv.org/abs/2511.02824" target="_blank" rel="noopener">Kosmos: An AI scientist for autonomous discovery</a>
+        <p class="au">L Mitchener, A Yiu, B Chang, M Bourdenx, T Nadolski, A Sulovari, … <b>B Gomes</b>, …</p>
+        <p class="ve">arXiv</p></div></li>
+      <li class="pub"><span class="yr">2025</span><div class="main">
+        <a class="t" href="https://www.medrxiv.org/content/10.1101/2025.12.13.25342200" target="_blank" rel="noopener">Deep learning representations and proteome-wide Mendelian randomization identify causal mediators of myocardial fibrosis</a>
+        <p class="au">SG Reddy, F Cao, R Xia, S Loong, E Chen, K Steffner, JW O'Sullivan, … <b>B Gomes</b>, EA Ashley</p>
+        <p class="ve">medRxiv</p></div></li>
+      <li class="pub"><span class="yr">2025</span><div class="main">
+        <a class="t" href="https://scholar.google.com/scholar?q=%22Brisk+Usual+Walking+Pace+Causally+Remodels+Brain%2C+Heart+and+Metabolic+Tissues%22" target="_blank" rel="noopener">Brisk usual walking pace causally remodels brain, heart and metabolic tissues</a>
+        <p class="au"><b>B Gomes</b>, R Xia, S Loong, SG Reddy, F Cao, K Steffner, …</p>
+        <p class="ve">Circulation · AHA Scientific Sessions</p></div></li>
+      <li class="pub"><span class="yr">2025</span><div class="main">
+        <a class="t" href="https://scholar.google.com/scholar?q=%22A+deep+learning+phenome+wide+association+study+of+the+electrocardiogram%22" target="_blank" rel="noopener">A deep learning phenome-wide association study of the electrocardiogram</a>
+        <p class="au">JW Hughes, J Theurer, M Vukadinovic, AJ Rogers, S Somani, G Kang, …</p>
+        <p class="ve">European Heart Journal · Digital Health</p></div></li>
+      <li class="pub"><span class="yr">2024</span><div class="main">
+        <a class="t" href="https://pubmed.ncbi.nlm.nih.gov/38082205/" target="_blank" rel="noopener">Genetic architecture of cardiac dynamic flow volumes</a>
+        <p class="au"><b>B Gomes</b>, A Singh, JW O'Sullivan, TM Schnurr, PC Goddard, S Loong, … EA Ashley</p>
+        <p class="ve">Nature Genetics</p></div></li>
+      <li class="pub"><span class="yr">2024</span><div class="main">
+        <a class="t" href="https://scholar.google.com/scholar?q=%22Prediction+of+diagnosis+and+diastolic+filling+pressure+by+AI-enhanced+cardiac+MRI%22" target="_blank" rel="noopener">Prediction of diagnosis and diastolic filling pressure by AI-enhanced cardiac MRI: a modelling study of hospital data</a>
+        <p class="au">DH Lehmann, <b>B Gomes</b>, N Vetter, O Braun, A Amr, T Hilbel, J Mueller, …</p>
+        <p class="ve">The Lancet Digital Health</p></div></li>
+      <li class="pub"><span class="yr">2023</span><div class="main">
+        <a class="t" href="https://scholar.google.com/scholar?q=%22Artificial+intelligence+in+molecular+medicine%22+Gomes+Ashley" target="_blank" rel="noopener">Artificial intelligence in molecular medicine</a>
+        <p class="au"><b>B Gomes</b>, EA Ashley</p>
+        <p class="ve">New England Journal of Medicine</p></div></li>
+    </ol>
+    <div class="more"><a href="https://scholar.google.com/citations?user=l5hZ9TQAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener">All publications on Google Scholar <span aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="join" id="join" aria-labelledby="join-h">
+    <div class="join-grid">
+      <div>
+        <p class="sec-k">Join</p>
+        <h2 id="join-h">Join the lab</h2>
+        <p class="body">We opened on July 1, 2026, and the first people who join will shape what the lab becomes. We are looking for people who can move between a heart, a genome and a codebase, or who want to learn how.</p>
+        <p class="body">To apply, email Bruna Gomes at <a href="mailto:bgomes@stanford.edu">bgomes@stanford.edu</a> with your CV and the names and emails of two or three references. Questions are welcome too.</p>
+        <div class="cta">
+          <a class="btn btn-light" href="mailto:bgomes@stanford.edu?subject=Application%20to%20the%20Gomes%20Lab">Apply by email <span class="arr" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="mailto:bgomes@stanford.edu?subject=Question%20about%20the%20Gomes%20Lab">Ask a question</a>
+        </div>
+      </div>
+      <ul class="roles">
+        <li><h3>Postdoctoral fellows</h3><p>Deep learning for cardiac imaging, statistical genetics, or agentic AI for science.</p></li>
+        <li><h3>PhD students</h3><p>Rotations from Biomedical Data Science, Biomedical Informatics, Computer Science, Genetics and Bioengineering.</p></li>
+        <li><h3>Research engineers</h3><p>Cloud infrastructure, evaluation harnesses and ML systems for the Data Science Center.</p></li>
+        <li><h3>Clinical fellows and residents</h3><p>Protected research time in cardiovascular AI, with a path to first-author work.</p></li>
+        <li><h3>Undergraduate and master's students</h3><p>Summer and year-round projects.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Back to top">
+          <span class="brand-text"><span class="brand-word">Gomes Lab</span><span class="brand-sub"><span class="sub-long">The Medical Discovery with Computational Intelligence Lab (MEDICI)</span></span></span>
+        </a>
+        <p>Division of Cardiovascular Medicine<br>Department of Medicine<br>Stanford University School of Medicine</p>
+      </div>
+      <div>
+        <p class="k">Visit</p>
+        <address>Falk Cardiovascular Research Center<br>870 Quarry Road<br>Stanford, CA 94305<br>bgomes@stanford.edu</address>
+      </div>
+      <div>
+        <p class="k">Elsewhere</p>
+        <ul>
+          <li><a href="https://profiles.stanford.edu/bruna-filipa-gomes-botelho-quintas" target="_blank" rel="noopener">Stanford Profile</a></li>
+          <li><a href="https://scholar.google.com/citations?user=l5hZ9TQAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
+          <li><a href="https://orcid.org/0000-0002-3349-927X" target="_blank" rel="noopener">ORCID</a></li>
+          <li><a href="https://github.com/Urban90/deepFlow" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="global">
+      <span>© 2026 Stanford University, Stanford, California 94305</span>
+      <a href="https://www.stanford.edu/terms" target="_blank" rel="noopener">Terms of use</a>
+      <a href="https://www.stanford.edu/privacy" target="_blank" rel="noopener">Privacy</a>
+      <a href="https://uit.stanford.edu/security/copyright-infringement" target="_blank" rel="noopener">Copyright</a>
+      <a href="https://adminguide.stanford.edu/chapter-1/subchapter-5/policy-1-5-4" target="_blank" rel="noopener">Trademarks</a>
+      <a href="https://non-discrimination.stanford.edu/" target="_blank" rel="noopener">Non-discrimination</a>
+      <a href="https://www.stanford.edu/accessibility" target="_blank" rel="noopener">Accessibility</a>
+    </div>
+  </footer>
+</main>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Figure">
+  <button type="button" id="lbClose" aria-label="Close figure">×</button>
+  <img id="lbImg" alt="">
+  <p id="lbCap"></p>
+</div>
+
+
+<script>window.__TEAM__ = [
+  {name:'Fang Cao', role:'Postdoctoral researcher', focus:'Virtual LGE: seeing scar without contrast', photo:'img/people/fang-cao.webp', award:'ACC/Merck Fellowship award, 2026', comentor:true},
+  {name:'Alan Huang', role:'Undergraduate researcher', focus:'DrugTargetWorld', photo:'img/people/alan-huang.webp', comentor:true},
+  {name:'David Lehmann', role:'Postdoctoral fellow', focus:'Agentic AI for medical decision support', photo:'img/people/david-lehmann.webp'},
+  {name:'Sam Margolis', role:'Sarnoff Fellow', focus:'DrugTargetWorld: simulated biobanks for AI scientists', photo:'img/people/sam-margolis.webp', comentor:true},
+  {name:'Shriya Reddy', role:'MD student', focus:'Myocardial fibrosis and the genetics of physical activity', photo:'img/people/shriya-reddy.webp', comentor:true},
+  {name:'Matthew Shu', role:'Incoming postdoctoral fellow', focus:'Foundation model backbones from imaging to omics, built on large population datasets', photo:'img/people/matthew-shu.webp'},
+  {name:'Kirsten Steffner', role:'Faculty mentee', focus:'Cardiac motion from cine MRI with optical flow', photo:'img/people/kirsten-steffner.webp', comentor:true},
+  {name:'Avery Wang', role:'Research assistant', focus:'Testing cathepsin S in cardiac fibroblasts', photo:'img/people/avery-wang.webp'},
+  {name:'Jackie Wei', role:'Undergraduate researcher', focus:'Diffusion models for virtual LGE', photo:'img/people/jackie-wei.webp', comentor:true},
+  {name:'Roger Xia', role:'MD student', focus:'Genetics of physical activity', photo:'img/people/roger-xia.webp'},
+  {name:'Alex Olay', role:'Administrative associate', focus:'Lab administration', photo:'img/people/alex-olay.webp'}
+];</script>
+<script>
+(function(){
+  /* ---------- Nav ---------- */
+  var nav = document.getElementById('nav'), menuBtn = document.getElementById('menuBtn');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+  menuBtn.addEventListener('click', function(){ var o = nav.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  document.querySelectorAll('.nav-links a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); }); });
+
+  /* ---------- Team ---------- */
+  var TEAM = window.__TEAM__ || [];
+  var teamEl = document.getElementById('team');
+  TEAM.forEach(function(p){
+    var li = document.createElement('li'); li.className = 'person';
+    var ph = document.createElement('div'); ph.className = 'ph';
+    var ini = document.createElement('span'); ini.className = 'ini'; ini.setAttribute('aria-hidden','true');
+    ini.textContent = p.name.split(' ').map(function(w){ return w[0]; }).join('').slice(0,2);
+    ph.appendChild(ini);
+    if(p.photo){
+      var img = document.createElement('img'); img.src = p.photo; img.alt = 'Portrait of ' + p.name; img.loading = 'lazy';
+      img.onerror = function(){ img.remove(); };
+      ph.appendChild(img);
+    }
+    var h = document.createElement('h4'); h.textContent = p.name;
+    var box = document.createElement('div'); box.appendChild(h);
+    if(p.role){ var r = document.createElement('p'); r.className = 'r'; r.textContent = p.role; box.appendChild(r); }
+    var f = document.createElement('p'); f.textContent = p.focus; box.appendChild(f);
+    if(p.award){ var aw = document.createElement('p'); aw.className = 'aw'; aw.textContent = p.award; box.appendChild(aw); }
+    if(p.comentor){ var cm = document.createElement('p'); cm.className = 'cm'; cm.textContent = 'Co-mentored'; box.appendChild(cm); }
+    li.appendChild(ph); li.appendChild(box); teamEl.appendChild(li);
+  });
+
+  /* ---------- Tabs ---------- */
+  document.querySelectorAll('.tabs').forEach(function(list){
+    var tabs = list.querySelectorAll('[role="tab"]');
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(){
+        tabs.forEach(function(o){
+          var on = o === t; o.setAttribute('aria-selected', on ? 'true' : 'false');
+          var pnl = document.getElementById(o.getAttribute('aria-controls')); if(pnl) pnl.hidden = !on;
+        });
+      });
+    });
+  });
+
+  /* ---------- Lightbox ---------- */
+  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lastZoom = null;
+  document.querySelectorAll('.zoom').forEach(function(b){
+    b.addEventListener('click', function(){
+      lastZoom = b; lbImg.src = b.dataset.full; lbImg.alt = b.querySelector('img') ? b.querySelector('img').alt : '';
+      lbCap.textContent = b.dataset.cap || ''; lb.hidden = false; document.getElementById('lbClose').focus();
+    });
+  });
+  function closeLb(){ lb.hidden = true; lbImg.removeAttribute('src'); if(lastZoom) lastZoom.focus(); }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLb(); });
+
+  /* ---------- Lab name ---------- */
+  var NAMES = { gomes:{full:'Gomes Lab'} };
+  var currentName = 'gomes';
+
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !lb.hidden) closeLb(); });
+
+  /* ---------- Decision-support illustration ---------- */
+  (function(){
+    var root = document.getElementById('ds'); if(!root) return;
+    var agent = document.getElementById('dsAgent'), usual = document.getElementById('dsUsual'), dot = document.getElementById('dsDot');
+    var play = document.getElementById('dsPlay'), log = root.querySelectorAll('.ds-log li'), mks = root.querySelectorAll('.ds-mk');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var AG = [[395,176],[370,150],[337,128],[300,108],[266,92]];
+    var cum = [0]; for(var i = 1; i < AG.length; i++){ cum.push(cum[i-1] + Math.hypot(AG[i][0]-AG[i-1][0], AG[i][1]-AG[i-1][1])); }
+    var LA = cum[cum.length-1], LU = usual.getTotalLength ? usual.getTotalLength() : 220;
+    var timers = [];
+    function at(k){
+      log.forEach(function(li){ li.classList.toggle('on', +li.dataset.i <= k); });
+      mks.forEach(function(g){ g.classList.toggle('on', +g.dataset.i <= k); });
+    }
+    function moveDot(k){ dot.style.transform = 'translate(' + AG[k][0] + 'px,' + AG[k][1] + 'px)'; }
+    function clear(){ timers.forEach(clearTimeout); timers = []; }
+    function run(){
+      clear();
+      [agent, usual].forEach(function(p){ p.style.transition = 'none'; });
+      dot.style.transition = 'none';
+      agent.style.strokeDasharray = LA; agent.style.strokeDashoffset = LA;
+      usual.classList.add('drawing'); usual.style.strokeDasharray = LU; usual.style.strokeDashoffset = LU;
+      root.classList.add('zero'); moveDot(0); at(0);
+      void root.offsetWidth;
+      [agent, usual].forEach(function(p){ p.style.transition = 'stroke-dashoffset .9s ease-in-out'; });
+      dot.style.transition = '';
+      for(var k = 1; k <= 4; k++){
+        (function(k){
+          timers.push(setTimeout(function(){
+            at(k); moveDot(k);
+            agent.style.strokeDashoffset = LA - cum[k];
+            usual.style.strokeDashoffset = LU * (1 - k / 4);
+            if(k === 4){
+              timers.push(setTimeout(function(){
+                root.classList.remove('zero');
+                usual.classList.remove('drawing'); usual.style.strokeDasharray = ''; usual.style.strokeDashoffset = '';
+              }, 900));
+            }
+          }, 250 + (k - 1) * 1100));
+        })(k);
+      }
+    }
+    at(4); moveDot(4);
+    play.addEventListener('click', function(){ if(still){ at(4); moveDot(4); root.classList.remove('zero'); return; } run(); });
+  })();
+
+  /* ---------- Main projects (hero) ---------- */
+  (function(){
+    var tabs = document.querySelectorAll('.show-tabs [role="tab"]');
+    var video = document.getElementById('dtwVideo');
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(){
+        tabs.forEach(function(o){
+          var on = o === t; o.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById(o.getAttribute('aria-controls')).hidden = !on;
+        });
+        if(t.id !== 'st-dtw' && video && !video.paused) video.pause();
+      });
+    });
+
+    var FIB = [
+      {img:'img/fig/fibrosis-framework.webp', w:1784, h:1296, alt:'Study pipeline: U-Net segmentation of native T1 maps, a variational autoencoder of T1 patterns, T1 distribution metrics, then genetic, epidemiological and causal analyses.',
+       cap:'A U-Net outlines the heart muscle in 50,239 UK Biobank native T1 maps, where longer T1 can signal diffuse fibrosis. This is the full pipeline, from scan to causal proteins.'},
+      {img:'img/fig/fibrosis-attention.webp', w:898, h:839, alt:'Grid of attention maps over the heart muscle ring, one per learned pattern, from blue (low) to red (high).',
+       cap:'Most studies average T1 into one number. A variational autoencoder instead learns 16 spatial patterns, and these maps show where each one looks. Some of the patterns predicted survival.'},
+      {img:'img/fig/fibrosis-manhattan.webp', w:808, h:366, alt:'Manhattan plot for mean T1 relaxation time with top signals at SOD2, CAMK2D and GSS.',
+       cap:'A genome-wide study of T1 finds its strongest signal at SOD2, with further signals near CAMK2D and GSS.'},
+      {funnel:true,
+       cap:'Mendelian randomization across about 3,000 blood proteins points to circulating proteins such as cathepsin S, ECM1 and FKBPL. Several already have drugs in development, and we are now testing cathepsin S in cardiac fibroblasts.'}
+    ];
+    var fibImg = document.getElementById('fibImg'), fibFunnel = document.getElementById('fibFunnel'), fibCap = document.getElementById('fibCap');
+    var fibBtns = document.querySelectorAll('#sp-fib .fib-steps button'), fibStep = 0;
+    function showFib(i){
+      fibStep = i; var s = FIB[i];
+      fibBtns.forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.step === i ? 'true' : 'false'); });
+      if(s.funnel){ fibImg.hidden = true; fibFunnel.hidden = false; }
+      else { fibFunnel.hidden = true; fibImg.hidden = false; fibImg.src = s.img; fibImg.alt = s.alt; fibImg.width = s.w; fibImg.height = s.h; }
+      fibCap.textContent = s.cap;
+    }
+    fibBtns.forEach(function(b){ b.addEventListener('click', function(){ showFib(+b.dataset.step); }); });
+    document.getElementById('fibNext').addEventListener('click', function(){ showFib((fibStep + 1) % FIB.length); });
+    FIB.forEach(function(s){ if(s.img){ var pre = new Image(); pre.src = s.img; } });
+
+    var PA = [
+      {img:'img/fig/pa-data.webp', w:1596, h:696, alt:'Study overview: brain, cardiac and abdominal MRI scans, each reduced to ten components, alongside accelerometry, self-reported activity and cardiorespiratory fitness.',
+       cap:'UK Biobank measured how people move in 100 ways, from walking pace to a week of wrist accelerometer data and a fitness test on a bike. More than 90,000 MRI scans show their brain, heart and abdomen.'},
+      {img:'img/fig/pa-organs.webp', w:1670, h:455, alt:'Drawings of the abdomen, heart and brain, each labeled with its ten MRI components, such as trunk fat, left ventricular wall thickness and overall brain volume.',
+       cap:'We summarized hundreds of MRI measurements into ten features per organ. Genes then work as a natural experiment to show how walking pace and other kinds of activity shape each of these features.'},
+      {img:'img/fig/pa-triangulation.webp', w:1000, h:623, alt:'Three-way triangulation linking physical activity, organ structure and circulating proteins. A protein is kept only if all three directions agree in sign.',
+       cap:'We test 2,922 blood proteins in three directions, from protein to movement, from movement to organ and from protein to organ, and keep a protein only if all three agree. Those proteins are then followed up in MoTrPAC, where sedentary adults exercised once.'}
+    ];
+    var paBtns = document.querySelectorAll('#paSteps button'), paCap = document.getElementById('paCap'), paImg = document.getElementById('paImg'), paStep = 0;
+    function showPa(i){
+      paStep = i; var s = PA[i];
+      paBtns.forEach(function(b){ b.setAttribute('aria-pressed', +b.dataset.step === i ? 'true' : 'false'); });
+      paImg.src = s.img; paImg.alt = s.alt; paImg.width = s.w; paImg.height = s.h;
+      paCap.textContent = s.cap;
+    }
+    paBtns.forEach(function(b){ b.addEventListener('click', function(){ showPa(+b.dataset.step); }); });
+    document.getElementById('paNext').addEventListener('click', function(){ showPa((paStep + 1) % PA.length); });
+    PA.forEach(function(s){ var pre = new Image(); pre.src = s.img; });
+    showPa(0);
+
+
+    var LAYERS = [
+      'A home for heart, lung, blood and sleep researchers, with webinars, hackathons and shared tools.',
+      'AI agents that plan and run analyses on the platform. Every step is logged, so researchers can check it and reproduce it.',
+      'Foundation models built on BioData Catalyst data, and a suite of tools for omics analysis.',
+      'Secure, reproducible cloud workspaces where approved researchers analyze data where it lives.',
+      'The NHLBI’s cloud data platform, home to TOPMed and other large heart, lung, blood and sleep cohorts.'
+    ];
+    var layers = document.querySelectorAll('.stack .layer'), sabreCap = document.getElementById('sabreCap');
+    layers.forEach(function(b){
+      b.addEventListener('click', function(){
+        layers.forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); });
+        sabreCap.textContent = LAYERS[+b.dataset.layer];
+      });
+    });
+
+    var CUES = [[2.2, 6.63, "Imagine you're a scientist hunting for a new drug for heart failure."], [6.63, 12.68, "In front of you is a biobank, the genes, the blood, the heart scans of half a million people."], [12.68, 18.02, "Somewhere in there is a protein that, if you just switch it off, would save lives."], [18.82, 25.23, "The problem is that thousands of proteins are linked to the disease, but only a handful actually cause it."], [25.23, 29.7, "And in a real biobank, there is no complete ground truth to check against."], [29.7, 37.31, "The only way to find out if you were right is to spend 10 years and a billion dollars on a drug that, most of the time, fails."], [37.31, 38.1, "Pilots solved"], [39.3, 41.83, "a problem like this long time ago."], [41.83, 50.18, "Before they ever fly a real plane, they train in a simulator where every crash is a lesson and nobody gets hurt."], [50.78, 54.64, "So we built a flight simulator for drug discovery."], [56.24, 58.27, "Each one is a simulated world."], [58.27, 67.94, "54,000 people who never existed complete with their genomes, their proteins, their heart MRIs, their medical records, and years of follow-up."], [68.74, 73.59, "It looks and feels like a real biobank, but there is one difference."], [73.59, 74.95, "We wrote the rules."], [74.95, 81.52, "We know exactly which proteins cause the disease and exactly what happens if you block them."], [82.52, 87.58, "We also hit traps inside, the same ones that fool real scientists every day."], [87.58, 95.5, "A protein that rises because of the disease instead of causing it, a marker that looks helpful and is actually harmful."], [96.6, 101.28, "Then we hand the world to an AI scientist and ask, find a target."], [102.48, 105.16, "That changes three things."], [105.86, 108.14, "First, we can finally grade the work."], [108.14, 115.42, "Any approach that finds the true causes wins, whether it's textbook methods or something no one has ever tried before."], [115.42, 119.06, "So these worlds don't just test old ways of finding causes."], [119.06, 121.4, "They can help us discover better ones."], [122.4, 124.21, "Second, the worlds can grow."], [124.21, 127.0, "Today, they're shaped by real patient data."], [127.0, 133.66, "Tomorrow, they'll carry more diseases, more nonlinear relationships, more often messiness of real life."], [134.56, 136.4, "And third, the real prize."], [136.4, 147.6, "An AI that has practiced in a thousand worlds where the answer is known, walking into a real biobank where it isn't, and finding the target that saves a life."], [148.9, 154.88, "That's the simulator, a safe place to learn how to find a protein that saves a life."]];
+    var cc = document.getElementById('dtwCc');
+    var chapters = document.querySelectorAll('#chapters button');
+    chapters.forEach(function(b){
+      b.addEventListener('click', function(){
+        if(!video) return;
+        video.currentTime = parseFloat(b.dataset.t);
+        var p = video.play(); if(p && p.catch) p.catch(function(){});
+      });
+    });
+    if(video){
+      video.addEventListener('timeupdate', function(){
+        var t = video.currentTime, cur = null;
+        chapters.forEach(function(b){ if(t + 0.25 >= parseFloat(b.dataset.t)) cur = b; });
+        chapters.forEach(function(b){ if(b === cur) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+        var line = ''; for(var i = 0; i < CUES.length; i++){ if(t >= CUES[i][0] && t < CUES[i][1]){ line = CUES[i][2]; break; } }
+        if(cc.textContent !== line) cc.textContent = line;
+      });
+    }
+  })();
+})();
+</script>
+</body>
+</html>

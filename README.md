@@ -10,4 +10,4 @@ Edit `index.html` (or replace an image in `img/`), open it in a browser to check
 
 ## Publishing
 
-The site is planned for GitHub Pages at gomeslab.stanford.edu, pending approval from Stanford Medicine Digital Services. Until then this repository stays private and Pages is off.
+The site is published with GitHub Pages from the `main` branch at https://gomeslab.stanford.edu. Every change merged into `main` goes live within a few minutes. The `CNAME` file holds the custom domain, so keep it.
